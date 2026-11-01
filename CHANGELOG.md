@@ -2,6 +2,12 @@
 
 템플릿은 파생 프로젝트에서 검증된 변경을 되가져오는 방식으로 갱신합니다. 날짜별로 무엇을 왜 바꿨는지만 적습니다.
 
+## 2026-11-01
+
+- 훅 7개(`check_touched_file` · `block_sensitive_edits` · `block_dangerous_bash` · `ask_paid_api` · `hint_on_failure` · `check_verify_before_stop` · `session_context`)가 입력을 `sys.stdin.buffer` 로 받아 UTF-8 로 푼다. Windows 한국어 PC 의 stdin 기본은 cp949 라, 한글이 든 Edit 은 바뀐 줄을 못 찾아 파일 전체를 다시 잡았고, 경로에 한글이 있으면 민감 파일 차단 훅이 죽어(exit 1) 막지 못했다. 막는 경우 · 통과하는 경우를 샘플로 시험함.
+- `harvest_sessions.py`: `--project` 로 찾은 기록 폴더에서 세션의 첫 `cwd` 가 그 프로젝트 안인 것만 센다(같은 길이 한글 이름 프로젝트는 기록 폴더 이름이 겹친다). 같은 폴더를 여러 번 넘겨도 한 번만 센다.
+- `zz_docs/HARNESS.md`: 첫 회고 판정(도움 2 · 섞임 3)과 두 번째 회고 절.
+
 ## 2026-10-23
 
 - 보안 감사 스킬 `/security-audit` 추가. Cloudflare 의 security-audit-skill(github.com/cloudflare/security-audit-skill, MIT, 커밋 `c1c8a8c` 2026-09-14)을 `.claude/skills/security-audit/` 에 그대로 넣었다 — 참고 문서 14개 · `report-schema.json` · 검사 스크립트 2개 · 시험 2개 · `LICENSE` 는 원본 그대로, `SKILL.md` 는 원본 본문 앞에 한국어 머리말과 "이 저장소에서 쓰는 법" 절만 더함. 기본은 보안 질문에 답하는 안내 모드, 명시하면 6단계 전체 감사(결과는 저장소 밖 `~/security-audit-skill/<repo>/run-N`). OS 샌드박스가 없는 Windows PC 에서는 대상 코드를 실행하지 않고 실행이 필요한 단서는 needs_validation 으로 남긴다. 원본의 research · general 에이전트는 `be-researcher` · `fe-researcher` · `security-reviewer` 로 대응. Windows node 에는 `O_NOFOLLOW` 가 없어 검사 스크립트 CLI 가 파일을 열지 않으므로 같은 검사 함수를 부르는 대체 명령을 적었다.

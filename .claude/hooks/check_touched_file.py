@@ -94,7 +94,8 @@ def changed_lines(data: dict, p: Path, text: str) -> set[int] | None:
 
 def main() -> int:
     try:
-        data = json.load(sys.stdin)
+        # Windows 한국어 PC 의 stdin 기본 인코딩은 cp949 라 UTF-8 한글 경로 · 내용이 깨진다. 바이트로 받아 UTF-8 로 푼다
+        data = json.loads(sys.stdin.buffer.read().decode("utf-8", "replace"))
     except Exception:
         return 0
 
