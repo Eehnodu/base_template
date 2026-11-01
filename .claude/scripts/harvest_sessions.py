@@ -50,6 +50,33 @@ def transcript_dirs(project: Path) -> list[Path]:
     return [d for d in PROJECTS.iterdir() if d.is_dir() and d.name.lower() == want]
 
 
+def session_cwd(path: Path) -> str:
+    """세션이 시작된 폴더(기록의 첫 cwd). 없으면 빈 문자열."""
+    with path.open(encoding="utf-8", errors="replace") as f:
+        for n, line in enumerate(f):
+            if '"cwd"' in line:
+                try:
+                    return json.loads(line).get("cwd") or ""
+                except ValueError:
+                    pass
+            if n > 200:
+                break
+    return ""
+
+
+def belongs(path: Path, project: Path | None) -> bool:
+    """폴더 이름만으로는 같은 길이의 한글 이름 프로젝트(`가나다라` · `마바사아` → 둘 다 `----`)가 한 폴더에 섞인다.
+    --project 로 찾은 폴더면 세션의 cwd 가 그 프로젝트 안일 때만 센다 (2026-11 회고: 세 프로젝트 요약이 똑같이 나옴)."""
+    if project is None:
+        return True
+    cwd = session_cwd(path)
+    if not cwd:
+        return True
+    root = os.path.normcase(str(project.resolve()))
+    here = os.path.normcase(os.path.abspath(cwd))
+    return here == root or here.startswith(root + os.sep)
+
+
 def clean(text: str, n: int = 160) -> str:
     text = SECRET.sub("[가림]", " ".join(str(text).split()))
     return text if len(text) <= n else text[: n - 1] + "…"
@@ -216,18 +243,22 @@ def main() -> int:
     ap.add_argument("--top", type=int, default=25)
     args = ap.parse_args()
 
-    dirs: list[Path] = list(args.transcripts or [])
+    dirs: list[tuple[Path, Path | None]] = [(d, None) for d in args.transcripts or []]
     for p in args.project or ([] if dirs else [Path(os.environ.get("CLAUDE_PROJECT_DIR", ROOT))]):
         found = transcript_dirs(p)
         if not found:
             print(f"기록 폴더 없음: {p} (찾은 이름 {slug(p)})", file=sys.stderr)
-        dirs += found
+        dirs += [(d, p) for d in found]
 
     since = datetime.now(timezone.utc) - timedelta(days=args.days)
     h = Harvest()
-    for d in dirs:
+    done: set[Path] = set()  # 같은 폴더를 가리키는 --project 가 여럿이어도 세션은 한 번만 센다
+    for d, project in dirs:
         for f in sorted(d.glob("*.jsonl")):
+            if f in done or not belongs(f, project):
+                continue
             if datetime.fromtimestamp(f.stat().st_mtime, timezone.utc) >= since:
+                done.add(f)
                 h.read(f, since)
 
     skills_dir = Path(__file__).resolve().parent.parent / "skills"  # .claude/skills (kit 저장소에서는 claude/skills)
