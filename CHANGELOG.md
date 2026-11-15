@@ -2,6 +2,11 @@
 
 템플릿은 파생 프로젝트에서 검증된 변경을 되가져오는 방식으로 갱신합니다. 날짜별로 무엇을 왜 바꿨는지만 적습니다.
 
+## 2026-11-15
+
+- `harvest_sessions.py`: 세션의 프로젝트를 첫 `cwd` 가 아니라 가장 많이 나온 최상위 `cwd` 로 정한다(Git Bash 모양 `/c/…` 도 맞춤) — scratch 에서 시작해 프로젝트로 옮긴 세션을 0개로 셌다. 같은 메시지(`uuid`)는 한 번만, 세션은 줄의 `sessionId` 로 센다 — 갈래 세션이 앞 기록을 통째로 복사해 실패 · 거부를 두 번씩 셌다. 대화 줄만 센다 — uuid 없는 요청 사본 줄이 같은 결과를 또 담았다. 기간 밖 파일은 cwd 를 읽기 전에 뺀다. `--self-test` 회귀 시험 11개(고친 곳을 하나씩 되돌리면 각각 실패).
+- `zz_docs/HARNESS.md`: 두 번째 회고 판정(섞임 2)과 세 번째 회고 절.
+
 ## 2026-11-01
 
 - 훅 7개(`check_touched_file` · `block_sensitive_edits` · `block_dangerous_bash` · `ask_paid_api` · `hint_on_failure` · `check_verify_before_stop` · `session_context`)가 입력을 `sys.stdin.buffer` 로 받아 UTF-8 로 푼다. Windows 한국어 PC 의 stdin 기본은 cp949 라, 한글이 든 Edit 은 바뀐 줄을 못 찾아 파일 전체를 다시 잡았고, 경로에 한글이 있으면 민감 파일 차단 훅이 죽어(exit 1) 막지 못했다. 막는 경우 · 통과하는 경우를 샘플로 시험함.
