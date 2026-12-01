@@ -29,6 +29,7 @@ fe-researcher 결과를 바탕으로 화면을 만든다. 규칙은 `.claude/rul
 ## 규칙
 
 - 공통 컴포넌트(`component/{admin,client}/ui/`)에 있는 건 반드시 재사용한다. 같은 역할을 새로 만들지 않는다.
+- 계획에 적힌 `자리 → 패턴 → 공통 컴포넌트` 대로 만든다. 계획에 없는 자리에 UI 를 넣을 때는 `.claude/skills/ui-patterns/patterns/` 의 그 패턴 절(쓸 때 · 쓰지 말 때 · 접근성)을 읽고 고른다. 툴팁 · 팝오버 · 동작 메뉴 · 서랍 · 배너 · 오류 요약 · 스켈레톤(줄 · 표) · 진행 막대 · 경로 · 단계 표시 · 접고 펴기 · 항목명과 값 · 검색 칸 · 기간 선택 · 여러 개 고르기 · 파일 올리기 · 일괄 선택 · 저장 안 한 변경은 공통 컴포넌트가 있다(`components.md`) — 손으로 다시 만들지 않는다.
 - 색은 Tailwind 토큰만 쓴다 (`bg-bg-card`, `text-text-sub`, `border-line` 등). hex 값이나 `gray-100` 같은 기본 팔레트를 직접 쓰지 않는다. 본문 글자색은 `text-text-main`이다 (`text-main`은 버튼 색).
 - admin 페이지는 제목을 따로 그리지 않는다 (헤더가 `adminMenu`에서 가져온다). 카드는 `rounded-xl border border-line bg-bg-card p-5`.
 - 날짜 · 숫자 · 시간 표시는 `src/utils/format/` 헬퍼를 쓴다.

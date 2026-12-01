@@ -4,6 +4,11 @@ export default {
   darkMode: "class",
   theme: {
     extend: {
+      // 겹침 단계 — 기본(10~50)에 떠 있는 패널 60 · 토스트 70 을 더한다. 표는 .claude/rules/frontend/design.md 2절
+      zIndex: {
+        60: "60",
+        70: "70",
+      },
       colors: {
         // Admin 버튼 색상 (다크모드에서 자동 전환)
         main: {

@@ -61,12 +61,12 @@ const Pagination = ({
   };
 
   const nav = (
-    <nav className="flex items-center gap-2 select-none" aria-label="Pagination">
+    <nav className="flex items-center gap-2 select-none" aria-label="쪽 이동">
       <button
         type="button"
         className={`${base} ${sizeClass} ${normal} ${start === 1 ? disabled : ""}`}
         onClick={handlePrevGroup}
-        aria-label="Previous pages group"
+        aria-label="이전 쪽 묶음"
         disabled={start === 1}
       >
         <ChevronLeft className={iconSize} />
@@ -91,7 +91,7 @@ const Pagination = ({
         type="button"
         className={`${base} ${sizeClass} ${normal} ${end === totalPages ? disabled : ""}`}
         onClick={handleNextGroup}
-        aria-label="Next pages group"
+        aria-label="다음 쪽 묶음"
         disabled={end === totalPages}
       >
         <ChevronRight className={iconSize} />

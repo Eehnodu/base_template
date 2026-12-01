@@ -29,7 +29,7 @@
 - 에이전트에는 담당 파일 · 계약 · 수용 기준만 넘긴다. 히스토리 · diff 원문을 붙이지 않는다.
 - 끝나면 `zz_docs/`(CHANGELOG · TODO · LOGIC)를 갱신하고 CLAUDE.md "완료 기준"대로 보고한다.
 
-## 스킬 20개
+## 스킬 21개
 
 | 묶음 | 스킬 | 한 줄 |
 | ---- | ---- | ----- |
@@ -37,7 +37,7 @@
 | 진단 · 점검 | `/debug` `/fix` `/verify` `/review` `/audit` `/challenge` | 원인 조사(수정 없음) / 원인 하나만 수정 / 기계 검증 / diff 리뷰 / 화면 감사 / 설계 반론 |
 | 문서 · 정리 | `/docs` `/pr` `/handoff` `/test` | 코드 근거 문서 / 커밋 · PR / 세션 인수인계 / 테스트 케이스 설계(러너 도입 전 골격) |
 | 영상 | `/teaser` `/promo` | 15~25초 짧은 홍보 영상 / 30~60초 기능 소개 영상 (HTML 프레임 + ffmpeg, 결과는 `video-output/`, 게시 · 유료 API 없음) |
-| 기타 | `/palette` `/explore` | 색 토큰 설계 + 대비 검사 / 외부 레포 분석 후 가져올지 판단 |
+| 기타 | `/palette` `/explore` `/ui-patterns` | 색 토큰 설계 + 대비 검사 / 외부 레포 분석 후 가져올지 판단 / 자리마다 쓸 UI 고르기(패턴 301개 · 쓸 때 · 쓰지 말 때 · 접근성 · 공통 컴포넌트 대응, UI Pattern Atlas MIT) |
 | 하네스 | `/retro` | 세션 기록에서 반복 실패 · 훅 차단 · 정정을 찾아 `.claude` 수정안 → 승인 → 반영 → 다음 회고에서 효과 판정 (`zz_docs/HARNESS.md`) |
 | 보안 | `/security-audit` | 보안 질문 · 영역 점검(기본, 파일 안 만듦) / 명시하면 6단계 전체 감사 → 결과는 저장소 밖 `~/security-audit-skill/<repo>/run-N`. Cloudflare security-audit-skill(MIT) 원본 + 이 저장소 사용법 절 |
 

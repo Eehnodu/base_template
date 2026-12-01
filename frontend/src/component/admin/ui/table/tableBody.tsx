@@ -1,5 +1,9 @@
 import type { Column, TableRow } from "./table";
 
+/** 누르면 줄을 열지 않는 줄 안 요소 */
+const ROW_INTERACTIVE =
+  'button, a, input, select, textarea, label, [role="button"], [role="checkbox"], [role="option"], [role="listbox"], [role="menuitem"]';
+
 /**
  * TableBody 컴포넌트 Props
  *
@@ -17,6 +21,7 @@ interface TableBodyProps {
   striped: boolean;
   rowCount?: number;
   onRowClick?: (row: TableRow) => void;
+  isSelected?: (row: TableRow) => boolean;
 }
 
 /**
@@ -45,20 +50,37 @@ const TableBody = ({
   striped,
   rowCount,
   onRowClick,
+  isSelected,
 }: TableBodyProps) => {
   const target = rowCount && rowCount > 0 ? rowCount : data.length;
   const emptyCount = Math.max(0, target - data.length);
   return (
     <tbody>
       {data.map((row, index) => {
+        const selected = isSelected?.(row) ?? false;
         const stripedClass =
           striped && index % 2 === 1 ? "bg-bg-sub" : "bg-bg-card";
         return (
           <tr
             key={`row-${index}`}
-            className={`${rowSizeClass} ${stripedClass}`}
-            onClick={() => {
-              if (onRowClick) onRowClick(row);
+            className={`${rowSizeClass} ${selected ? "bg-bg-active" : stripedClass} ${
+              onRowClick
+                ? "cursor-pointer hover:bg-bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-line-focus"
+                : ""
+            }`}
+            // 줄을 열 수 있으면 Tab 으로 가서 Enter 로 연다
+            tabIndex={onRowClick ? 0 : undefined}
+            onClick={(e) => {
+              // 줄 안의 단추 · 링크 · 입력을 누르면 줄을 열지 않는다
+              if (!onRowClick) return;
+              const hit = (e.target as Element).closest(ROW_INTERACTIVE);
+              if (hit && e.currentTarget.contains(hit)) return;
+              onRowClick(row);
+            }}
+            onKeyDown={(e) => {
+              if (!onRowClick || e.key !== "Enter" || e.target !== e.currentTarget) return;
+              e.preventDefault();
+              onRowClick(row);
             }}
           >
             {columns.map((col) => {

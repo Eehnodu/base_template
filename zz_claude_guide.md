@@ -1,8 +1,8 @@
 # Claude Code 사용 · 설정 가이드 (base)
 
-> 위키독스 "Claude 기초부터 고급까지 100" 내용을 base에 맞게 정리한 문서. 원문은 저작권 때문에 이 레포에 넣지 않았다.
+> `zz_claude100/`(위키독스 "Claude 기초부터 고급까지 100") 내용을 base에 맞게 정리한 문서.
 > 1부는 **사람이 Claude에게 요청하는 법**, 2부는 **`.claude` 설정이 따르는 기준과 적용 내역**이다.
-> 괄호 안 숫자는 원문 챕터 번호.
+> 괄호 안 숫자는 원문 챕터 번호 (`zz_claude100/` 참고).
 
 ---
 
@@ -354,6 +354,7 @@ CLAUDE.md(규칙) → rules(주제별 규칙) → skills(절차) → agents(역�
 | Color Expert (meodai, CC BY 4.0) | `/palette` 스킬 + `design.md` 색 절 + `frontend/scripts/check_contrast.py` (원본 미설치) | OKLCH로 생각하고 rgb로 내보내기, 채도는 색상별 최대치 대비 비율, 다크는 반전이 아니라 채도↓명도↑ 별도 값, 상태색 색상 범위와 역할 예약, hover는 명도 한 단계(라이트 어둡게 · 다크 밝게), 차트는 테두리 하나와 3:1, 빨강↔초록만 의존 금지. 대비는 라이트 · 다크 각각 WCAG AA — 스크립트로 자동 검사. 182개 참고 문서 · APCA 세부 · 생성 아트는 안 가져옴 |
 | Design Auditor | `fe-ui-auditor` + `/audit` 신설 (원본 미설치) | 19개 카테고리 중 코드로 확정 가능한 것만(접근성 SC 인용 · 폼 type/autocomplete · Tailwind 임의값 · 상태 분기 · 반응형 · reduced-motion · 문구 · nav) 가져오고, 대비 · 겹침 · 시각 위계는 "브라우저 확인 목록"으로. 100점 채점 · 위젯 · Figma는 안 가져옴. 수치(본문 14px · 입력 16px · 터치 44px · WCAG 2.1 AA 4.5:1)는 design.md에 |
 | Marketing Module | 안 씀 | 개발과 무관 |
+| UI Pattern Atlas (ydj515, MIT) | `/ui-patterns` 스킬(패턴 사전 25주제 · 301개 + 헷갈리는 UI 55쌍) + `conventions.md` "자리별 UI 기준" + 공통 컴포넌트 19종 (2026-12-02) | 자리마다 목적에 맞는 UI 를 고르고 '쓰지 말 때'에 걸리지 않는지 본다. 패턴마다 base 공통 컴포넌트 이름과 base 규칙이 앞서는 곳을 붙였다. 심리 · 모션 · 제스처 · 디자인 스타일 등 14주제와 원본 코드 · 예시 컴포넌트는 안 가져옴. 차트 공용 컴포넌트는 두지 않는다(데이터 시각화 절은 판단용) |
 | canvas-design (Anthropic) | 안 가져옴 | 정적 시각물(포스터 · 커버) 생성 스킬. "디자인 철학 문서 → Python으로 PNG/PDF". 웹 UI 작업과 무관 |
 | antfu/skills | 안 가져옴 | Vue · Nuxt · pnpm · antfu-eslint 중심. 생성 스킬(vite · vitest)은 공식 문서 인덱스라 스킬로 둘 가치가 낮음. `antfu-design`은 Taste · make-interfaces-feel-better의 UnoCSS 각색 → `rules/frontend/design.md` 만들 때 원본에서 |
 | claudedesignskills (freshtechbro) | 안 가져옴 | 3D · 애니메이션 라이브러리 22종의 API 매뉴얼 모음(Context7로 뽑은 문서 + JSX 보일러플레이트 생성 스크립트). base는 해당 라이브러리를 쓰지 않고, 모션 규칙은 `design.md` 4절이 이미 더 엄격하게 정한다(첫 로드 · 카드 hover 금지까지). 매뉴얼은 `framer-motion` v11 기준이라 지금 쓰면 오히려 옛 API를 배운다 — 라이브러리를 넣을 때는 공식 문서를 직접 읽는다. 스크립트는 네트워크 · subprocess 없이 안전하나 쓸 데가 없음 |

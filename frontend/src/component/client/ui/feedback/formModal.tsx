@@ -1,4 +1,6 @@
-import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import { useId, useRef, type MouseEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { useOverlay } from "@/hooks/common/useOverlay";
 import { X } from "lucide-react";
 import Button from "@/component/client/ui/form/button";
 
@@ -66,14 +68,9 @@ const FormModal = ({
 
   const mouseDownOnOverlay = useRef(false);
 
-  useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+  // 포커스를 창 안에 가두고 Esc 로 닫으며, 닫히면 연 자리로 포커스를 돌려준다
+  const boxRef = useOverlay<HTMLDivElement>(open, onClose);
+  const titleId = useId();
 
   if (!open) return null;
 
@@ -106,7 +103,8 @@ const FormModal = ({
       ? "items-center text-center"
       : "items-start text-left";
 
-  return (
+  // 화면 맨 위층(body)에 띄운다 — Drawer · FormModal 안에서 열어도 겹침 단계(design.md 2절)대로 그 위에 보이게
+  return createPortal(
     <div
       className="fixed inset-0 z-40 flex items-center justify-center bg-overlay/30"
       onMouseDown={handleOverlayMouseDown}
@@ -116,9 +114,15 @@ const FormModal = ({
         className={`
           bg-bg-card rounded-lg shadow-lg
           w-full ${sizeClass} mx-4
-          max-h-[90vh] flex flex-col
+          max-h-[90dvh] flex flex-col outline-none
           ${className}
         `}
+        ref={boxRef}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal
+        aria-labelledby={title && headerType !== "none" ? titleId : undefined}
+        aria-label={title && headerType === "none" ? title : undefined}
         onClick={handleContentClick}
       >
         {showHeader && (
@@ -131,7 +135,11 @@ const FormModal = ({
           >
             {headerType !== "none" && (
               <div className="flex-1 pr-6">
-                {title && <div className="text-base font-medium text-text-main">{title}</div>}
+                {title && (
+                  <h2 id={titleId} className="text-base font-medium text-text-main">
+                    {title}
+                  </h2>
+                )}
                 {description && (
                   <div className="text-xs text-text-sub">{description}</div>
                 )}
@@ -141,6 +149,7 @@ const FormModal = ({
             {showCloseIcon && (
               <button
                 type="button"
+                aria-label="닫기"
                 onClick={onClose}
                 className="
                   absolute top-2 right-2
@@ -190,7 +199,8 @@ const FormModal = ({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 

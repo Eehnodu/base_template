@@ -27,7 +27,8 @@ export type TableRow = Record<string, any>;
 
 export interface Column {
   key: string;
-  header: string;
+  /** 머리 칸. 글 대신 요소(모두 선택 체크 등)를 넣을 수 있다 */
+  header: React.ReactNode;
   width?: string;
   align?: Align;
   render?: (row: TableRow) => React.ReactNode;
@@ -54,6 +55,10 @@ interface TableProps {
   onRowClick?: (row: TableRow) => void;
   rowCount?: number;
   icon?: React.ReactNode;
+  /** 표 이름 — 읽기 프로그램이 읽는다 (화면에는 안 보인다) */
+  caption?: string;
+  /** 고른 줄 (useBulkSelection 의 isSelected). 고른 줄은 배경이 바뀐다 (고른 상태는 줄의 체크가 알린다) */
+  isSelected?: (row: TableRow) => boolean;
 }
 
 /**
@@ -102,12 +107,15 @@ const Table = ({
   className = "",
   onRowClick,
   rowCount,
+  caption,
+  isSelected,
 }: TableProps) => {
   const rowSizeClass = sizeStyles[size];
   const isEmpty = data.length === 0;
   return (
     <div className={`relative w-full overflow-x-auto flex flex-col ${className}`}>
       <table className="table-fixed w-full border-collapse overflow-hidden bg-bg-card text-text-main rounded-b-xl">
+        {caption && <caption className="sr-only">{caption}</caption>}
         <TableHeader columns={columns} rowSizeClass={rowSizeClass} />
         <TableBody
           columns={columns}
@@ -116,6 +124,7 @@ const Table = ({
           striped={striped}
           rowCount={rowCount}
           onRowClick={onRowClick}
+          isSelected={isSelected}
         />
       </table>
 
