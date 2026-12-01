@@ -47,12 +47,12 @@ OURS = {
     "modal-dialog": "Modal · FormModal", "confirmation-dialog": "Modal(primaryVariant=\"danger\")",
     "alert-dialog": "Modal", "toast": "Toast", "button": "Button",
     "loading-button": "Button(disabled={isPending})", "disabled-button": "Button(disabled)",
-    "text-field": "InputBox", "password-field": "InputBox(type=\"password\")", "textarea": "TextareaBox",
+    "text-field": "InputBox", "textarea": "TextareaBox",
     "select": "SelectBox", "date-picker": "Calendar", "combobox": "ComboBox", "checkbox": "Checkbox",
-    "radio-group": "RadioButton", "switch": "Toggle", "pagination": "Pagination", "data-table": "Table",
+    "switch": "Toggle", "pagination": "Pagination", "data-table": "Table",
     "empty-state": "EmptyState", "no-results": "EmptyState", "no-filter-results": "EmptyState",
     "error-state": "ErrorState", "inline-validation": "InputBox(error · errorMessage)",
-    "skeleton": "Skeleton · PageSkeleton", "loading-overlay": "Loading",
+    "skeleton": "Skeleton · PageSkeleton", "loading-overlay": "Loading · LoadingOverlay",
     "sidebar-layout": "admin 레이아웃(layout/sideBar)", "sidebar-navigation": "admin 레이아웃(layout/sideBar)",
     "social-sign-in": "client/auth 의 Google · Kakao 로그인 버튼", "theme-switcher": "useTheme",
     # 2026-12-02 더한 것
@@ -64,6 +64,21 @@ OURS = {
     "upload-queue": "useUploadQueue · UploadQueue", "date-range-picker": "DateRangePicker",
     "multi-select": "MultiSelect", "unsaved-changes": "useUnsavedChanges",
     "selectable-table": "useBulkSelection · BulkBar", "bulk-actions": "useBulkSelection · BulkBar",
+    "quick-date-chips": "DateRangePicker",
+    # 2026-12-02 2차로 더한 것
+    "radio-group": "RadioGroup", "number-stepper": "NumberStepper", "password-field": "PasswordField",
+    "otp-input": "OtpInput", "input-mask": "MaskedInput · formatMask", "tag-input": "TagInput",
+    "repeatable-fields": "RepeatableFields", "inline-edit": "InlineEdit", "multi-step-form": "useMultiStepForm · Stepper",
+    "slider": "Slider", "range-slider": "RangeSlider", "filter-chip": "FilterChips", "time-picker": "TimePicker",
+    "month-picker": "MonthPicker", "calendar": "ScheduleCalendar", "copy-button": "CopyButton", "icon-button": "IconButton",
+    "split-button": "SplitButton", "toggle-button": "ToggleButton", "timeline": "Timeline", "sortable-list": "SortableList",
+    "tree-view": "TreeView", "read-more": "ReadMore", "status-dot": "StatusDot", "unread-indicator": "UnreadIndicator",
+    "avatar": "Avatar", "avatar-group": "AvatarGroup", "password-strength-meter": "PasswordStrengthMeter",
+    "search-term-highlight": "Highlight", "spinner": "Spinner", "delayed-spinner": "useDelayedFlag",
+    "top-loading-bar": "TopLoadingBar", "autosave-indicator": "AutosaveIndicator", "session-timeout": "SessionTimeoutModal",
+    "offline-state": "useOnlineStatus · OfflineBanner", "split-view": "SplitView", "sticky-action-bar": "StickyActionBar",
+    "back-to-top": "BackToTop", "settings-list": "SettingsList", "tabs": "Tabs · TabPanel", "scrollable-tabs": "Tabs",
+    "overflow-tabs": "Tabs(overflow=\"menu\")", "progress-toast": "Toast(progress)",
 }
 
 NOTE = {  # base 규칙과 다른 곳 — base 규칙(.claude/rules/frontend/*)이 앞선다
@@ -74,7 +89,7 @@ NOTE = {  # base 규칙과 다른 곳 — base 규칙(.claude/rules/frontend/*)�
     "floating-label": "base 규칙: 칸 이름은 칸 위나 왼쪽에 늘 보이게 둔다. 떠오르는 이름표 · placeholder 만으로 이름을 대신하지 않는다.",
     "infinite-scroll": "admin 목록은 Pagination 이 기본이다.",
     "date-input": "base 에는 날짜 하나만 고르는 칸이 따로 없다 — Calendar(기간)를 쓰거나, 두 화면 이상에서 필요하면 공통 컴포넌트 후보로 올린다(승인 대상).",
-    "loading-overlay": "base 규칙: 화면 전체 오버레이(Loading)는 조작을 막아야 하는 저장 · 삭제에만. 1초 미만 작업에는 쓰지 않는다(loading.md 1절).",
+    "loading-overlay": "base 규칙: 화면 전체 오버레이(Loading)는 조작을 막아야 하는 저장 · 삭제에만, 한 영역만 막으면 LoadingOverlay. 1초 미만 작업에는 쓰지 않는다(loading.md 1절).",
     "spinner": "base 규칙: 첫 조회는 스켈레톤, 0.1 ~ 1초 작업은 버튼 비활성, 3초 이상은 진행률(loading.md 1절).",
 }
 

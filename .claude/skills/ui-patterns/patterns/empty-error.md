@@ -15,7 +15,7 @@
 | 필터 결과 없음 (`no-filter-results`) | 적용한 필터를 보여 주고 완화를 제안하는 빈 결과 | EmptyState |
 | 검색 결과 없음 (`no-results`) | 조건을 바꾸도록 돕는 빈 결과 | EmptyState |
 | 찾을 수 없는 페이지 (`not-found-page`) | 주소가 틀렸을 때 돌아갈 길 |  |
-| 오프라인 (`offline-state`) | 연결이 끊겼을 때의 안내 |  |
+| 오프라인 (`offline-state`) | 연결이 끊겼을 때의 안내 | useOnlineStatus · OfflineBanner |
 | 권한 없음 (`permission-denied`) | 볼 수 없는 이유와 요청 방법 |  |
 
 ### 모두 완료 · All Caught Up  `all-caught-up`
@@ -258,6 +258,8 @@
 ### 오프라인 · Offline State  `offline-state`
 
 네트워크 연결이 끊겼을 때 무엇이 문제인지 알리고, 연결되면 저절로 다시 불러온다고 안내하는 패턴입니다. 사용자가 직접 다시 시도할 수 있는 버튼도 둡니다.
+
+**우리 부품:** `useOnlineStatus · OfflineBanner`
 
 다른 이름: 연결 끊김, 네트워크 오류, offline, no connection
 

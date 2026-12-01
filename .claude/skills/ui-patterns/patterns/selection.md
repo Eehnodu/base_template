@@ -8,14 +8,14 @@
 |---|---|---|
 | 체크박스 (`checkbox`) | 여러 항목을 독립적으로 선택하고 부분 선택도 표시 | Checkbox |
 | 콤보박스 (`combobox`) | 입력하며 좁혀 고르는 자동완성 | ComboBox |
-| 필터 칩 (`filter-chip`) | 눌러서 켜고 끄는 필터 |  |
+| 필터 칩 (`filter-chip`) | 눌러서 켜고 끄는 필터 | FilterChips |
 | 리스트박스 (`listbox`) | 펼쳐진 목록에서 고르기 |  |
 | 멀티 셀렉트 (`multi-select`) | 여러 개를 골라 칩으로 보여 주기 | MultiSelect |
-| 라디오 그룹 (`radio-group`) | 여러 개 중 하나 고르기 | RadioButton |
-| 범위 슬라이더 (`range-slider`) | 최솟값과 최댓값 함께 고르기 |  |
+| 라디오 그룹 (`radio-group`) | 여러 개 중 하나 고르기 | RadioGroup |
+| 범위 슬라이더 (`range-slider`) | 최솟값과 최댓값 함께 고르기 | RangeSlider |
 | 세그먼트 컨트롤 (`segmented-control`) | 2~5개의 선택지 중 하나를 고르는 붙어 있는 버튼 묶음 |  |
 | 셀렉트 (`select`) | 목록에서 하나 고르는 드롭다운 | SelectBox |
-| 슬라이더 (`slider`) | 끌어서 값 고르기 |  |
+| 슬라이더 (`slider`) | 끌어서 값 고르기 | Slider |
 | 스위치 (`switch`) | 누르는 즉시 켜지고 꺼지는 설정 버튼 | Toggle |
 
 ### 체크박스 · Checkbox  `checkbox`
@@ -70,6 +70,8 @@
 ### 필터 칩 · Filter Chip  `filter-chip`
 
 목록 위에 짧은 조건을 칩으로 늘어놓고 눌러서 켜고 끄는 패턴입니다. 켠 조건이 바로 결과에 반영되어 하나씩 더하거나 빼 보며 원하는 결과를 찾을 수 있습니다.
+
+**우리 부품:** `FilterChips`
 
 다른 이름: 토글 칩, 필터 버튼, chips, toggle chips
 
@@ -152,7 +154,7 @@
 
 몇 개의 보기를 모두 펼쳐 두고 그중 하나만 고르게 하는 패턴입니다. 보기를 한눈에 비교할 수 있어, 가격이나 조건이 다른 선택지를 고를 때 특히 좋습니다.
 
-**우리 부품:** `RadioButton`
+**우리 부품:** `RadioGroup`
 
 다른 이름: 라디오 버튼, 단일 선택, radio buttons, option cards
 
@@ -180,6 +182,8 @@
 ### 범위 슬라이더 · Range Slider  `range-slider`
 
 한 막대 위의 손잡이 두 개로 최솟값과 최댓값을 함께 정하는 패턴입니다. 가격대나 기간처럼 범위로 거르는 조건에 씁니다.
+
+**우리 부품:** `RangeSlider`
 
 다른 이름: 가격 범위, 듀얼 슬라이더, dual slider, min max slider
 
@@ -260,6 +264,8 @@
 ### 슬라이더 · Slider  `slider`
 
 막대 위의 손잡이를 끌어 범위 안에서 값을 고르는 패턴입니다. 정확한 숫자보다 대략적인 값을 빠르게 바꿔 보며 결과를 확인할 때 좋습니다.
+
+**우리 부품:** `Slider`
 
 다른 이름: 레인지, 범위 입력, range input, slider control
 

@@ -33,7 +33,7 @@ const unlockScroll = () => {
 /** 상자 안에서 Tab 으로 갈 수 있는 요소 (보이는 것만) */
 export const focusablesIn = (box: HTMLElement | null) =>
   [...(box?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])].filter(
-    (el) => el.offsetParent !== null,
+    (el) => el.offsetParent !== null && !el.closest("[inert]"), // inert 안(LoadingOverlay 가 막은 영역 등)은 Tab 이 못 들어간다
   );
 
 /**

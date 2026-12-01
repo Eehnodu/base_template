@@ -8,16 +8,16 @@
 |---|---|---|
 | 플로팅 라벨 (`floating-label`) | 입력하면 위로 올라가는 라벨 |  |
 | 서식 툴바 (`formatting-toolbar`) | 텍스트를 선택할 때 바로 위에 나타나 굵게·기울임·코드 서식을 적용하는 툴바 |  |
-| 인라인 편집 (`inline-edit`) | 텍스트를 눌러 별도 화면 없이 그 자리에서 바로 수정하고 저장하는 입력 |  |
-| 입력 마스크 (`input-mask`) | 전화번호, 카드번호 자동 하이픈 |  |
-| 단계형 폼 (`multi-step-form`) | 긴 폼을 여러 단계로 나누기 |  |
-| 숫자 입력 (`number-stepper`) | +/- 버튼으로 수량 조절 |  |
-| 인증번호 입력 (`otp-input`) | 칸이 나뉜 코드 입력 |  |
-| 비밀번호 입력 (`password-field`) | 보기/숨기기와 규칙 확인 | InputBox(type="password") |
-| 반복 입력 그룹 (`repeatable-fields`) | 함께 입력하는 필드 묶음을 한 행씩 추가하고 지우기 |  |
+| 인라인 편집 (`inline-edit`) | 텍스트를 눌러 별도 화면 없이 그 자리에서 바로 수정하고 저장하는 입력 | InlineEdit |
+| 입력 마스크 (`input-mask`) | 전화번호, 카드번호 자동 하이픈 | MaskedInput · formatMask |
+| 단계형 폼 (`multi-step-form`) | 긴 폼을 여러 단계로 나누기 | useMultiStepForm · Stepper |
+| 숫자 입력 (`number-stepper`) | +/- 버튼으로 수량 조절 | NumberStepper |
+| 인증번호 입력 (`otp-input`) | 칸이 나뉜 코드 입력 | OtpInput |
+| 비밀번호 입력 (`password-field`) | 보기/숨기기와 규칙 확인 | PasswordField |
+| 반복 입력 그룹 (`repeatable-fields`) | 함께 입력하는 필드 묶음을 한 행씩 추가하고 지우기 | RepeatableFields |
 | 검색창 (`search-field`) | 지우기 버튼과 단축키가 있는 검색 입력 | SearchField |
 | 슬래시 명령 메뉴 (`slash-command-menu`) | 본문에서 /를 입력해 블록을 고르고, 입력한 글자는 명령으로 바꾸기 |  |
-| 태그 입력 (`tag-input`) | 입력하면 칩으로 쌓이는 필드 |  |
+| 태그 입력 (`tag-input`) | 입력하면 칩으로 쌓이는 필드 | TagInput |
 | 텍스트 필드 (`text-field`) | 라벨, 안내, 오류, 필수 여부를 갖춘 기본 입력 | InputBox |
 | 텍스트 영역 (`textarea`) | 높이 자동 조절과 글자 수 표시 | TextareaBox |
 
@@ -76,6 +76,8 @@
 
 평소에는 깔끔한 텍스트로 보이다가 클릭하거나 포커스해 활성화하면 즉시 입력창으로 바뀌는 패턴입니다. Enter나 포커스 해제로 저장하고 Escape로 취소할 수 있습니다.
 
+**우리 부품:** `InlineEdit`
+
 다른 이름: 클릭해서 수정, 제자리 편집, 직접 수정, click to edit, edit in place, 제목 눌러서 바로 고치기
 
 쓸 때
@@ -99,6 +101,8 @@
 ### 입력 마스크 · Input Mask  `input-mask`
 
 숫자만 입력해도 하이픈이나 띄어쓰기를 알맞은 자리에 넣어 주는 패턴입니다. 사용자는 형식을 신경 쓰지 않고, 저장되는 값은 숫자만 남아 서버에서 다루기 쉽습니다.
+
+**우리 부품:** `MaskedInput · formatMask`
 
 다른 이름: 자동 하이픈, 전화번호 형식, 카드번호 입력, masked input, formatter
 
@@ -126,6 +130,8 @@
 
 입력 항목이 많은 폼을 주제별 단계로 나누고, 진행 표시와 이전, 다음 버튼으로 오가게 하는 패턴입니다. 한 번에 보는 양이 줄어 부담이 적고, 마지막에 입력한 내용을 확인한 뒤 제출합니다.
 
+**우리 부품:** `useMultiStepForm · Stepper`
+
 다른 이름: 마법사, 스텝 폼, wizard, stepper form, checkout steps
 
 쓸 때
@@ -151,6 +157,8 @@
 ### 숫자 입력 · Number Stepper  `number-stepper`
 
 수량처럼 작은 정수를 −, + 버튼으로 하나씩 바꾸고, 필요하면 가운데 칸에 직접 입력하는 패턴입니다. 최솟값과 최댓값에 닿으면 버튼이 꺼지고 이유를 알려 줍니다.
+
+**우리 부품:** `NumberStepper`
 
 다른 이름: 수량 선택, 스테퍼, 카운터, quantity input, spin button
 
@@ -178,6 +186,8 @@
 
 문자나 메일로 받은 짧은 숫자 코드를 자리별 칸에 입력받는 패턴입니다. 입력하면 다음 칸으로 넘어가고, 붙여넣기나 문자 자동 채우기로 한 번에 채울 수 있습니다.
 
+**우리 부품:** `OtpInput`
+
 다른 이름: 인증 코드, PIN 입력, one-time code, verification code
 
 쓸 때
@@ -204,7 +214,7 @@
 
 비밀번호를 가린 채 입력하되 눈 아이콘으로 직접 확인할 수 있게 하고, 지켜야 할 규칙을 입력하는 동안 하나씩 체크해 주는 패턴입니다. 제출한 뒤에야 오류를 알게 되는 일을 줄입니다.
 
-**우리 부품:** `InputBox(type="password")`
+**우리 부품:** `PasswordField`
 
 다른 이름: 비밀번호 보기, 비밀번호 규칙, password input, show password, 눈 아이콘으로 비밀번호 보기, 입력한 비번 보이게 하기
 
@@ -231,6 +241,8 @@
 ### 반복 입력 그룹 · Repeatable Fields  `repeatable-fields`
 
 품명과 수량처럼 짝을 이뤄 입력하는 필드를 한 행으로 묶고, 필요한 만큼 행을 추가하거나 지우는 패턴입니다. 행을 더하면 새 행의 첫 칸으로, 지우면 그 자리를 이어받은 행으로 포커스가 이어집니다.
+
+**우리 부품:** `RepeatableFields`
 
 다른 이름: 행 추가, 품목 추가, 입력 행 반복, 동적 폼 필드, repeatable fields, repeater, dynamic form fields, line items
 
@@ -312,6 +324,8 @@
 ### 태그 입력 · Tag Input  `tag-input`
 
 단어를 입력하고 Enter나 쉼표를 누르면 칩으로 바뀌어 쌓이는 패턴입니다. 여러 개의 키워드를 한 칸에서 넣고, 칩마다 따로 지울 수 있습니다.
+
+**우리 부품:** `TagInput`
 
 다른 이름: 칩 입력, 키워드 입력, tags, chips input, token field
 

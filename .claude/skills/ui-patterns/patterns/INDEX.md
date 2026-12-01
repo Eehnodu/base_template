@@ -36,8 +36,8 @@
 - 반응형 그리드 `responsive-grid` — 폭에 따라 열 수가 바뀌는 격자
 - 안전 영역 `safe-area` — 노치와 홈 바를 피하는 여백
 - 사이드바 레이아웃 `sidebar-layout` — 메뉴와 본문 두 단 → **admin 레이아웃(layout/sideBar)**
-- 분할 보기 `split-view` — 목록과 상세를 나란히
-- 하단 고정 버튼 `sticky-action-bar` — 모바일에서 늘 보이는 주요 버튼
+- 분할 보기 `split-view` — 목록과 상세를 나란히 → **SplitView**
+- 하단 고정 버튼 `sticky-action-bar` — 모바일에서 늘 보이는 주요 버튼 → **StickyActionBar**
 - 스티키 헤더 `sticky-header` — 원래 자리에 있다가 상단에 닿는 순간부터 붙는 헤더
 - Z 패턴 `z-pattern` — 단순한 화면에서 시선이 좌우로 이어지도록 정보 배치
 
@@ -46,7 +46,7 @@
 지금 위치를 보여 주고 다른 화면으로 잇는 길
 
 - 뒤로 가기 `back-navigation` — 이전 위치로 돌아가고 목록의 스크롤 위치를 복원
-- 맨 위로 `back-to-top` — 긴 페이지에서 처음으로 돌아가기
+- 맨 위로 `back-to-top` — 긴 페이지에서 처음으로 돌아가기 → **BackToTop**
 - 하단 탭 바 `bottom-tab-bar` — 모바일 주요 화면 전환
 - 브레드크럼 `breadcrumb` — 지금 페이지가 어느 경로 아래에 있는지 보여주는 링크 묶음 → **Breadcrumb**
 - 계층 뒤로 가기 `hierarchy-back` — 진입 경로와 무관하게 현재 화면의 상위 계층으로 이동
@@ -74,11 +74,11 @@
 - 아코디언 `accordion` — 제목을 눌러 내용을 펼치고 접는 세로 목록 → **Accordion**
 - 접히는 패널 `collapsible-panel` — 옆으로 접히는 보조 영역
 - 디스클로저 `disclosure` — 한 덩어리만 펼치고 접기 → **Disclosure**
-- 넘치는 탭 접기 `overflow-tabs` — 자리가 모자라면 뒤쪽 탭을 더 보기로 옮기기
-- 더 보기 접기 `read-more` — 긴 글을 줄였다가 펼치기
-- 스크롤 탭 `scrollable-tabs` — 탭이 넘칠 때 가로로 넘기기
-- 탭 `tabs` — 같은 화면 안에서 관련 콘텐츠를 나눠 전환하는 메뉴
-- 트리 뷰 `tree-view` — 폴더처럼 중첩된 목록
+- 넘치는 탭 접기 `overflow-tabs` — 자리가 모자라면 뒤쪽 탭을 더 보기로 옮기기 → **Tabs(overflow="menu")**
+- 더 보기 접기 `read-more` — 긴 글을 줄였다가 펼치기 → **ReadMore**
+- 스크롤 탭 `scrollable-tabs` — 탭이 넘칠 때 가로로 넘기기 → **Tabs**
+- 탭 `tabs` — 같은 화면 안에서 관련 콘텐츠를 나눠 전환하는 메뉴 → **Tabs · TabPanel**
+- 트리 뷰 `tree-view` — 폴더처럼 중첩된 목록 → **TreeView**
 
 ## 목록과 표 — `list-table.md`
 
@@ -94,8 +94,8 @@
 - 리스트 `list` — 아이콘, 제목, 부가 정보가 있는 행
 - 영역 드래그 선택 `marquee-selection` — 빈 곳에서 사각형을 끌어 그 안의 항목을 한 번에 선택
 - 선택 테이블 `selectable-table` — 여러 행을 골라 한 번에 처리 → **useBulkSelection · BulkBar**
-- 순서 바꾸기 목록 `sortable-list` — 끌어서 순서 바꾸기
-- 타임라인 `timeline` — 시간순 기록
+- 순서 바꾸기 목록 `sortable-list` — 끌어서 순서 바꾸기 → **SortableList**
+- 타임라인 `timeline` — 시간순 기록 → **Timeline**
 - 가상 스크롤 `virtualized-list` — 수천 개 항목을 가볍게 그리기
 - 경유지 순서 편집 `waypoint-reorder` — 일정 목록의 순서를 바꾸면 지도 번호·경로·소요 시간이 함께 바뀜
 
@@ -118,16 +118,16 @@
 
 - 플로팅 라벨 `floating-label` — 입력하면 위로 올라가는 라벨
 - 서식 툴바 `formatting-toolbar` — 텍스트를 선택할 때 바로 위에 나타나 굵게·기울임·코드 서식을 적용하는 툴바
-- 인라인 편집 `inline-edit` — 텍스트를 눌러 별도 화면 없이 그 자리에서 바로 수정하고 저장하는 입력
-- 입력 마스크 `input-mask` — 전화번호, 카드번호 자동 하이픈
-- 단계형 폼 `multi-step-form` — 긴 폼을 여러 단계로 나누기
-- 숫자 입력 `number-stepper` — +/- 버튼으로 수량 조절
-- 인증번호 입력 `otp-input` — 칸이 나뉜 코드 입력
-- 비밀번호 입력 `password-field` — 보기/숨기기와 규칙 확인 → **InputBox(type="password")**
-- 반복 입력 그룹 `repeatable-fields` — 함께 입력하는 필드 묶음을 한 행씩 추가하고 지우기
+- 인라인 편집 `inline-edit` — 텍스트를 눌러 별도 화면 없이 그 자리에서 바로 수정하고 저장하는 입력 → **InlineEdit**
+- 입력 마스크 `input-mask` — 전화번호, 카드번호 자동 하이픈 → **MaskedInput · formatMask**
+- 단계형 폼 `multi-step-form` — 긴 폼을 여러 단계로 나누기 → **useMultiStepForm · Stepper**
+- 숫자 입력 `number-stepper` — +/- 버튼으로 수량 조절 → **NumberStepper**
+- 인증번호 입력 `otp-input` — 칸이 나뉜 코드 입력 → **OtpInput**
+- 비밀번호 입력 `password-field` — 보기/숨기기와 규칙 확인 → **PasswordField**
+- 반복 입력 그룹 `repeatable-fields` — 함께 입력하는 필드 묶음을 한 행씩 추가하고 지우기 → **RepeatableFields**
 - 검색창 `search-field` — 지우기 버튼과 단축키가 있는 검색 입력 → **SearchField**
 - 슬래시 명령 메뉴 `slash-command-menu` — 본문에서 /를 입력해 블록을 고르고, 입력한 글자는 명령으로 바꾸기
-- 태그 입력 `tag-input` — 입력하면 칩으로 쌓이는 필드
+- 태그 입력 `tag-input` — 입력하면 칩으로 쌓이는 필드 → **TagInput**
 - 텍스트 필드 `text-field` — 라벨, 안내, 오류, 필수 여부를 갖춘 기본 입력 → **InputBox**
 - 텍스트 영역 `textarea` — 높이 자동 조절과 글자 수 표시 → **TextareaBox**
 
@@ -137,21 +137,21 @@
 
 - 체크박스 `checkbox` — 여러 항목을 독립적으로 선택하고 부분 선택도 표시 → **Checkbox**
 - 콤보박스 `combobox` — 입력하며 좁혀 고르는 자동완성 → **ComboBox**
-- 필터 칩 `filter-chip` — 눌러서 켜고 끄는 필터
+- 필터 칩 `filter-chip` — 눌러서 켜고 끄는 필터 → **FilterChips**
 - 리스트박스 `listbox` — 펼쳐진 목록에서 고르기
 - 멀티 셀렉트 `multi-select` — 여러 개를 골라 칩으로 보여 주기 → **MultiSelect**
-- 라디오 그룹 `radio-group` — 여러 개 중 하나 고르기 → **RadioButton**
-- 범위 슬라이더 `range-slider` — 최솟값과 최댓값 함께 고르기
+- 라디오 그룹 `radio-group` — 여러 개 중 하나 고르기 → **RadioGroup**
+- 범위 슬라이더 `range-slider` — 최솟값과 최댓값 함께 고르기 → **RangeSlider**
 - 세그먼트 컨트롤 `segmented-control` — 2~5개의 선택지 중 하나를 고르는 붙어 있는 버튼 묶음
 - 셀렉트 `select` — 목록에서 하나 고르는 드롭다운 → **SelectBox**
-- 슬라이더 `slider` — 끌어서 값 고르기
+- 슬라이더 `slider` — 끌어서 값 고르기 → **Slider**
 - 스위치 `switch` — 누르는 즉시 켜지고 꺼지는 설정 버튼 → **Toggle**
 
 ## 특수 입력 — `special-input.md`
 
 날짜 · 파일 · 색처럼 형식이 정해진 입력
 
-- 캘린더 `calendar` — 월 단위 일정 보기
+- 캘린더 `calendar` — 월 단위 일정 보기 → **ScheduleCalendar**
 - 색상 선택 `color-picker` — 팔레트나 스펙트럼에서 색 고르기
 - 날짜 직접 입력 `date-input` — 정해진 형식으로 날짜를 입력하고 확인
 - 날짜 선택 `date-picker` — 달력에서 하루 고르기 → **Calendar**
@@ -159,13 +159,13 @@
 - 항공권 가격 달력 `fare-calendar` — 날짜마다 최저가를 보여 주어 고르기 전에 비교
 - 파일 업로드 `file-upload` — 끌어다 놓는 업로드 영역 → **FileUpload**
 - 이미지 자르기 `image-cropper` — 프로필 사진 영역 맞추기
-- 월 선택 `month-picker` — 일자 없이 연도와 월만 선택
-- 빠른 날짜 선택 칩 `quick-date-chips` — 오늘, 내일, 이번 주말처럼 자주 쓰는 날짜를 바로 선택
+- 월 선택 `month-picker` — 일자 없이 연도와 월만 선택 → **MonthPicker**
+- 빠른 날짜 선택 칩 `quick-date-chips` — 오늘, 내일, 이번 주말처럼 자주 쓰는 날짜를 바로 선택 → **DateRangePicker**
 - 반복 설정 `recurrence-picker` — 반복 주기와 요일, 종료 조건을 설정
 - 좌석 선택기 `seat-map` — 배치도에서 빈 좌석을 골라 예매 내역에 바로 반영
 - 서명 패드 `signature-pad` — 손으로 그리는 서명
 - 연속 숙박 가능일 선택 `stay-availability` — 체크인 뒤에는 매진된 밤을 건너지 않는 체크아웃만 남기기
-- 시간 선택 `time-picker` — 시와 분 고르기
+- 시간 선택 `time-picker` — 시와 분 고르기 → **TimePicker**
 - 시간 슬롯 `time-slots` — 예약 가능한 시간대 중 하나를 선택
 - 시간대 변환 시간 선택 `time-zone-converter` — 한 도시의 시간을 고르면 다른 도시의 날짜·시간을 함께 보여 주기
 - 파일 업로드 대기열 `upload-queue` — 여러 파일의 업로드 진행을 줄마다 보여 주고 실패한 것만 다시 시도 → **useUploadQueue · UploadQueue**
@@ -176,14 +176,14 @@
 누를 수 있는 것과 그 상태
 
 - 버튼 `button` — 주요, 보조, 텍스트 버튼의 위계와 상태 → **Button**
-- 복사 버튼 `copy-button` — 눌러서 복사하고 결과 표시
+- 복사 버튼 `copy-button` — 눌러서 복사하고 결과 표시 → **CopyButton**
 - 비활성 버튼 `disabled-button` — 못 누르는 이유를 알려 주는 버튼 → **Button(disabled)**
 - 플로팅 액션 버튼 `fab` — 화면 위에 떠 있는 주요 동작
 - 길게 눌러 확인 `hold-to-confirm` — 실수 방지를 위해 꾹 누르기
-- 아이콘 버튼 `icon-button` — 글자 없이 아이콘만 있는 버튼
+- 아이콘 버튼 `icon-button` — 글자 없이 아이콘만 있는 버튼 → **IconButton**
 - 로딩 버튼 `loading-button` — 누른 뒤 처리 중을 알리고 결과에 따라 성공, 실패로 전환 → **Button(disabled={isPending})**
-- 분할 버튼 `split-button` — 기본 동작과 다른 선택지를 함께
-- 토글 버튼 `toggle-button` — 선택 여부를 누른 뒤에도 유지
+- 분할 버튼 `split-button` — 기본 동작과 다른 선택지를 함께 → **SplitButton**
+- 토글 버튼 `toggle-button` — 선택 여부를 누른 뒤에도 유지 → **ToggleButton**
 
 ## 알림과 피드백 — `feedback.md`
 
@@ -195,7 +195,7 @@
 - 오류 요약 `error-summary` — 폼 위에 모은 오류 목록과 바로가기 → **ErrorSummary**
 - 인라인 오류 `inline-validation` — 입력 필드 바로 아래에서 무엇이 잘못됐는지 알려주는 메시지 → **InputBox(error · errorMessage)**
 - 알림 센터 `notification-center` — 쌓인 알림을 모아 보는 패널
-- 진행 알림 `progress-toast` — 오래 걸리는 작업의 진행 알림
+- 진행 알림 `progress-toast` — 오래 걸리는 작업의 진행 알림 → **Toast(progress)**
 - 푸시 알림 `push-notification` — 앱 밖에서도 소식을 전하는 시스템 알림
 - 토스트 `toast` — 잠깐 나타났다 사라지는 처리 결과 메시지 → **Toast**
 - 되돌리기 `undo` — 삭제 등 작업을 되돌리는 스낵바
@@ -205,30 +205,30 @@
 기다리는 동안 보여 주는 상태
 
 - 흐린 이미지 로딩 `blur-up-image` — 흐린 미리보기에서 선명해지는 이미지
-- 지연 표시 로더 `delayed-spinner` — 짧은 대기에는 아예 안 뜨는 로더
-- 로딩 오버레이 `loading-overlay` — 영역 전체를 막는 로딩 → **Loading**
+- 지연 표시 로더 `delayed-spinner` — 짧은 대기에는 아예 안 뜨는 로더 → **useDelayedFlag**
+- 로딩 오버레이 `loading-overlay` — 영역 전체를 막는 로딩 → **Loading · LoadingOverlay**
 - 낙관적 업데이트 `optimistic-ui` — 응답 전에 결과부터 보여 주기
 - 프로그레스 바 `progress-bar` — 완료할 양을 알 때 현재 진행률을 표시 → **ProgressBar**
 - 원형 진행률 `progress-ring` — 공간이 좁을 때의 진행률
 - 스켈레톤 `skeleton` — 실제 콘텐츠 모양의 회색 자리로 보여주는 로딩 상태 → **Skeleton · PageSkeleton**
-- 스피너 `spinner` — 완료 시점을 알 수 없는 짧은 작업의 대기 상태
-- 상단 로딩 바 `top-loading-bar` — 페이지를 이동할 때 화면 상단의 가는 막대로 로딩 상태 표시
+- 스피너 `spinner` — 완료 시점을 알 수 없는 짧은 작업의 대기 상태 → **Spinner**
+- 상단 로딩 바 `top-loading-bar` — 페이지를 이동할 때 화면 상단의 가는 막대로 로딩 상태 표시 → **TopLoadingBar**
 
 ## 인디케이터 — `indicator.md`
 
 상태와 개수를 작게 알려 주는 표시
 
-- 아바타 `avatar` — 사람을 나타내는 사진이나 이니셜
-- 아바타 그룹 `avatar-group` — 겹쳐 보이는 여러 사람
+- 아바타 `avatar` — 사람을 나타내는 사진이나 이니셜 → **Avatar**
+- 아바타 그룹 `avatar-group` — 겹쳐 보이는 여러 사람 → **AvatarGroup**
 - 배지 `badge` — 새 알림 개수
 - 새 기능 점 `feature-dot` — 새로 생긴 메뉴에 붙는 점
 - 페이지 점 `page-indicator` — 캐러셀의 현재 위치 점
-- 비밀번호 강도 표시 `password-strength-meter` — 입력한 비밀번호의 강도를 단계와 문구로 안내
+- 비밀번호 강도 표시 `password-strength-meter` — 입력한 비밀번호의 강도를 단계와 문구로 안내 → **PasswordStrengthMeter**
 - 접속 상태 `presence` — 온라인, 자리 비움 표시
 - 스크롤 진행 바 `scroll-progress` — 문서에서 읽은 위치를 위쪽 막대로 표시
-- 상태 점 `status-dot` — 성공, 경고, 오류를 색 점으로
+- 상태 점 `status-dot` — 성공, 경고, 오류를 색 점으로 → **StatusDot**
 - 태그 `tag` — 분류를 나타내는 작은 라벨
-- 안 읽음 표시 `unread-indicator` — 새로 온 항목 표시
+- 안 읽음 표시 `unread-indicator` — 새로 온 항목 표시 → **UnreadIndicator**
 
 ## 빈 화면과 오류 — `empty-error.md`
 
@@ -243,14 +243,14 @@
 - 필터 결과 없음 `no-filter-results` — 적용한 필터를 보여 주고 완화를 제안하는 빈 결과 → **EmptyState**
 - 검색 결과 없음 `no-results` — 조건을 바꾸도록 돕는 빈 결과 → **EmptyState**
 - 찾을 수 없는 페이지 `not-found-page` — 주소가 틀렸을 때 돌아갈 길
-- 오프라인 `offline-state` — 연결이 끊겼을 때의 안내
+- 오프라인 `offline-state` — 연결이 끊겼을 때의 안내 → **useOnlineStatus · OfflineBanner**
 - 권한 없음 `permission-denied` — 볼 수 없는 이유와 요청 방법
 
 ## 위험한 동작과 되돌리기 — `risky-actions.md`
 
 지우기 · 일괄 작업 · 충돌처럼 되돌리기 어려운 동작
 
-- 자동 저장 표시 `autosave-indicator` — 저장 버튼 대신 저장 상태를 한 줄로 알려 주기
+- 자동 저장 표시 `autosave-indicator` — 저장 버튼 대신 저장 상태를 한 줄로 알려 주기 → **AutosaveIndicator**
 - 일괄 작업 `bulk-actions` — 고른 개수를 보여 주며 여러 항목을 한 번에 처리 → **useBulkSelection · BulkBar**
 - 동시 편집 충돌 해결 `edit-conflict` — 다른 사람이 먼저 저장했을 때 겹친 칸만 골라 합치기
 - 휴지통 `trash` — 지운 항목을 정해진 기간 동안 되살릴 수 있는 곳
@@ -264,7 +264,7 @@
 
 - 휴면 계정 안내 `dormant-account` — 어느 계정이 언제 휴면됐고 무엇이 남았는지 알리는 안내
 - 이어서 하기 안내 `resume-prompt` — 멈춘 곳과 진행률을 보여 주고 바로 이어 가게 하기
-- 자동 로그아웃 안내 `session-timeout` — 남은 시간을 알리고 한 번에 연장하게 하는 경고
+- 자동 로그아웃 안내 `session-timeout` — 남은 시간을 알리고 한 번에 연장하게 하는 경고 → **SessionTimeoutModal**
 - 구독 해지 `subscription-cancellation` — 끝나는 날짜를 먼저 알리고 한 화면에서 끝내는 해지
 - 업데이트 안내 `update-prompt` — 미룰 수 있는 업데이트와 꼭 해야 하는 업데이트를 나눠 알리기
 
@@ -278,7 +278,7 @@
 - 검색 범위 탭 `search-scope-tabs` — 전체·상품·브랜드로 검색 범위 전환
 - 검색 결과 정렬 `search-sort` — 추천순·가격순으로 결과 순서 바꾸기
 - 검색어 추천 `search-suggestions` — 입력 중인 검색어를 완성해 제안
-- 검색어 강조 `search-term-highlight` — 결과 문구에서 검색어와 맞는 부분 표시
+- 검색어 강조 `search-term-highlight` — 결과 문구에서 검색어와 맞는 부분 표시 → **Highlight**
 - 이 지역 다시 검색 `search-this-area` — 지도를 옮겨도 결과는 유지하고 버튼을 눌러 새 영역으로 교체
 - 인기 검색어 `trending-searches` — 집계 기간과 함께 많이 찾는 검색어
 
@@ -338,7 +338,7 @@
 - 언어 선택 `language-picker` — 각 언어를 그 언어로 적고 어느 말로도 찾게 하는 목록
 - 알림 설정 `notification-settings` — 받을 알림을 주제와 채널별로 고르는 표
 - 공개 범위 설정 `privacy-settings` — 공개 범위마다 누가 보는지 적고 내 데이터를 받게 하는 설정
-- 설정 목록 `settings-list` — 바로 바뀌는 스위치와 다음 화면으로 가는 줄을 묶은 설정
+- 설정 목록 `settings-list` — 바로 바뀌는 스위치와 다음 화면으로 가는 줄을 묶은 설정 → **SettingsList**
 - 화면 모드 선택 `theme-switcher` — 시스템 설정이 지금 무엇인지 알려 주는 세 가지 선택 → **useTheme**
 
 ## 첫 실행 — `onboarding.md`

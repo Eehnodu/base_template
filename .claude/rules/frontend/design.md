@@ -31,10 +31,10 @@ UI 종류(모달 · 드로어 · 알림 · 배너 · 고르기 칸 등)를 고�
 
   | 단계 | 쓰는 것 |
   | ---- | ------- |
-  | `z-10` · `z-20` | 화면 안 (고정 머리 줄 · 겹친 카드) |
+  | `z-10` · `z-20` | 화면 안 (고정 머리 줄 · 겹친 카드, 영역 가림막 `LoadingOverlay` 10, 아래 고정 줄 `StickyActionBar` · `BackToTop` 20) |
   | `z-40` | Drawer · FormModal |
-  | `z-50` | Modal(확인 창) · 로딩 가림막(`Loading`) |
-  | `z-60` | Popover · DropdownMenu · Tooltip · 펼친 목록(MultiSelect · SelectBox · ComboBox · Calendar) |
+  | `z-50` | Modal(확인 창 · `SessionTimeoutModal`) · 로딩 가림막(`Loading`) |
+  | `z-60` | Popover · DropdownMenu · Tooltip · 펼친 목록(MultiSelect · SelectBox · ComboBox · Calendar · MonthPicker), 접힌 사이드바 옆 메뉴, 맨 위 진행 줄(`TopLoadingBar`) |
   | `z-70` | Toast |
 - 같은 줄에 놓인 카드는 높이를 맞추고 버튼 · 하단 요소를 정렬한다 (`flex flex-col` + `mt-auto`). 목록은 시작 Y를 맞춘다.
 - 라벨을 대문자로 바꾸거나 자간을 벌리지 않는다. 있어도 되는 라벨은 없어도 된다 — 값만으로 뜻이 통하면 라벨을 지운다.

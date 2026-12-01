@@ -9,11 +9,11 @@
 | 아코디언 (`accordion`) | 제목을 눌러 내용을 펼치고 접는 세로 목록 | Accordion |
 | 접히는 패널 (`collapsible-panel`) | 옆으로 접히는 보조 영역 |  |
 | 디스클로저 (`disclosure`) | 한 덩어리만 펼치고 접기 | Disclosure |
-| 넘치는 탭 접기 (`overflow-tabs`) | 자리가 모자라면 뒤쪽 탭을 더 보기로 옮기기 |  |
-| 더 보기 접기 (`read-more`) | 긴 글을 줄였다가 펼치기 |  |
-| 스크롤 탭 (`scrollable-tabs`) | 탭이 넘칠 때 가로로 넘기기 |  |
-| 탭 (`tabs`) | 같은 화면 안에서 관련 콘텐츠를 나눠 전환하는 메뉴 |  |
-| 트리 뷰 (`tree-view`) | 폴더처럼 중첩된 목록 |  |
+| 넘치는 탭 접기 (`overflow-tabs`) | 자리가 모자라면 뒤쪽 탭을 더 보기로 옮기기 | Tabs(overflow="menu") |
+| 더 보기 접기 (`read-more`) | 긴 글을 줄였다가 펼치기 | ReadMore |
+| 스크롤 탭 (`scrollable-tabs`) | 탭이 넘칠 때 가로로 넘기기 | Tabs |
+| 탭 (`tabs`) | 같은 화면 안에서 관련 콘텐츠를 나눠 전환하는 메뉴 | Tabs · TabPanel |
+| 트리 뷰 (`tree-view`) | 폴더처럼 중첩된 목록 | TreeView |
 
 ### 아코디언 · Accordion  `accordion`
 
@@ -101,6 +101,8 @@
 
 탭 줄의 폭이 좁아지면 들어가는 만큼만 앞쪽 탭을 남기고 나머지를 더 보기 버튼 안으로 옮기는 패턴입니다. 더 보기 안의 탭을 골라도 버튼이 그 탭 이름과 선택 표시를 이어받아 현재 위치를 잃지 않습니다.
 
+**우리 부품:** `Tabs(overflow="menu")`
+
 다른 이름: 탭 더 보기, 우선순위 탭, priority plus, priority+ navigation, overflow tabs, responsive tabs, more tab
 
 쓸 때
@@ -128,6 +130,8 @@
 
 긴 설명을 몇 줄만 보여 주고, "더 보기"를 누르면 그 자리에서 전체를 펼치는 패턴입니다. 목록이나 카드가 길어지지 않으면서도 필요한 사람은 끝까지 읽을 수 있습니다.
 
+**우리 부품:** `ReadMore`
+
 다른 이름: 더보기 텍스트, 말줄임 펼치기, show more text, truncate text
 
 쓸 때
@@ -153,6 +157,8 @@
 ### 스크롤 탭 · Scrollable Tabs  `scrollable-tabs`
 
 탭이 많아 한 줄에 다 들어가지 않을 때 가로로 넘겨 보게 하는 패턴입니다. 양 끝의 화살표로 넘기고, 고른 탭은 항상 보이는 자리로 옮겨 줍니다.
+
+**우리 부품:** `Tabs`
 
 다른 이름: 가로 스크롤 탭, 넘치는 탭, overflow tabs, category tabs
 
@@ -181,6 +187,8 @@
 
 관련 있는 콘텐츠를 여러 패널로 나누고, 한 번에 하나의 패널만 보여주는 패턴입니다. 페이지를 이동하지 않고도 같은 수준의 정보 사이를 빠르게 전환할 수 있습니다.
 
+**우리 부품:** `Tabs · TabPanel`
+
 다른 이름: 탭 메뉴, 탭바, tab bar, tablist
 
 쓸 때
@@ -206,6 +214,8 @@
 ### 트리 뷰 · Tree View  `tree-view`
 
 폴더 안에 폴더가 있는 구조를 들여쓴 목록으로 보여 주고, 필요한 가지만 펼쳐 보는 패턴입니다. 파일 탐색기나 조직도처럼 깊이가 있는 데이터를 다룹니다.
+
+**우리 부품:** `TreeView`
 
 다른 이름: 폴더 트리, 파일 탐색기, 중첩 목록, tree, file tree
 

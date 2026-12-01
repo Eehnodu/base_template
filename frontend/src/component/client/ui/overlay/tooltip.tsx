@@ -15,10 +15,14 @@ import { chain, mergeRefs, refOf, useFloating } from "@/hooks/common/useFloating
  *
  * @property content   말풍선 내용 (짧은 설명)
  * @property children  말풍선을 붙일 요소 하나 (button · span 또는 ref 를 넘기는 부품)
+ * @property describe  말풍선을 설명(aria-describedby)으로 이을지 (기본 true). 말풍선 글이 요소 이름(aria-label)과 같으면 false — 같은 글을 두 번 읽지 않게
+ * @property disabled  말풍선을 띄우지 않는다. 요소는 그대로 그린다 (켜고 끌 때 요소가 다시 만들어지지 않게 감싼 채로 둔다)
  */
 interface TooltipProps {
   content: ReactNode;
   children: ReactElement;
+  describe?: boolean;
+  disabled?: boolean;
 }
 
 /** 마우스를 올린 뒤 뜨기까지(ms). 키보드 포커스는 바로 뜬다 */
@@ -41,7 +45,7 @@ const HIDE_DELAY = 120;
  * </Tooltip>
  * ```
  */
-const Tooltip = ({ content, children }: TooltipProps) => {
+const Tooltip = ({ content, children, describe = true, disabled = false }: TooltipProps) => {
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLElement>(null);
   const tip = useRef<HTMLDivElement>(null);
@@ -51,6 +55,7 @@ const Tooltip = ({ content, children }: TooltipProps) => {
 
   const show = (delay: number) => {
     clearTimeout(timer.current);
+    if (disabled) return;
     if (!delay) setOpen(true);
     else timer.current = setTimeout(() => setOpen(true), delay);
   };
@@ -87,7 +92,7 @@ const Tooltip = ({ content, children }: TooltipProps) => {
     ref: mergeRefs<HTMLElement>(refOf(child), anchor),
     tabIndex: own.tabIndex ?? (focusable ? undefined : 0),
     "aria-describedby":
-      [own["aria-describedby"], open ? id : undefined].filter(Boolean).join(" ") || undefined,
+      [own["aria-describedby"], open && describe ? id : undefined].filter(Boolean).join(" ") || undefined,
     onMouseEnter: chain(own.onMouseEnter, () => show(SHOW_DELAY)),
     onMouseLeave: chain(own.onMouseLeave, () => hide(HIDE_DELAY)),
     onFocus: chain(own.onFocus, () => show(0)),
@@ -98,6 +103,7 @@ const Tooltip = ({ content, children }: TooltipProps) => {
     <>
       {trigger}
       {open &&
+        !disabled &&
         createPortal(
           <div
             ref={tip}
