@@ -1,4 +1,6 @@
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useId, useRef, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
+import { useOverlay } from "@/hooks/common/useOverlay";
 import Button from "@/component/admin/ui/form/button";
 
 /**
@@ -117,21 +119,10 @@ const Modal = ({
 
   const mouseDownOnOverlay = useRef(false);
 
-  /**
-   * ESC 키로 모달 닫기
-   */
-  useEffect(() => {
-    if (!open) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+  // 포커스를 창 안에 가두고 Esc 로 닫으며, 닫히면 연 자리로 포커스를 돌려준다
+  const boxRef = useOverlay<HTMLDivElement>(open, onClose);
+  const titleId = useId();
+  const descId = useId();
 
   if (!open) return null;
 
@@ -158,9 +149,10 @@ const Modal = ({
     else onClose();
   };
 
-  return (
+  // 화면 맨 위층(body)에 띄운다 — Drawer · FormModal 안에서 열어도 겹침 단계(design.md 2절)대로 그 위에 보이게
+  return createPortal(
     <div
-      className="fixed inset-0 z-10 flex items-center justify-center bg-overlay/40"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-overlay/40"
       onMouseDown={handleOverlayMouseDown}
       onClick={handleOverlayClick}
     >
@@ -168,9 +160,15 @@ const Modal = ({
         className={`
           bg-bg-card text-text-main rounded-lg shadow-lg
           ${sizeClass} p-4 py-2
-          flex flex-col
+          flex flex-col outline-none
           ${className}
         `}
+        ref={boxRef}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal
+        aria-labelledby={titleId}
+        aria-describedby={description ? descId : undefined}
         onClick={handleContentClick}
       >
         {/* title / description / button 한 컬럼으로 */}
@@ -183,11 +181,13 @@ const Modal = ({
         >
           {icon && <div>{icon}</div>}
           {/* Title */}
-          <div className="text-text-main font-medium">{title}</div>
+          <h2 id={titleId} className="text-text-main font-medium">
+            {title}
+          </h2>
 
           {/* Description */}
           {description && (
-            <div className="text-sm text-text-sub whitespace-pre-wrap w-full">
+            <div id={descId} className="text-sm text-text-sub whitespace-pre-wrap w-full">
               {description}
             </div>
           )}
@@ -222,7 +222,8 @@ const Modal = ({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 

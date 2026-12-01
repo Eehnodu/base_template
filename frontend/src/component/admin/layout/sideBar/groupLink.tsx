@@ -80,7 +80,7 @@ const GroupLink = ({ item, collapsed }: GroupProps) => {
 
       {collapsed && hovered && (
         <div
-          className="fixed z-50 bg-zinc-900 border border-zinc-800 rounded-lg py-1 min-w-[160px] shadow-lg"
+          className="fixed z-60 bg-zinc-900 border border-zinc-800 rounded-lg py-1 min-w-[160px] shadow-lg"
           style={{ top: flyoutTop, left: 68 }}
           onMouseEnter={cancelHide}
           onMouseLeave={scheduleHide}

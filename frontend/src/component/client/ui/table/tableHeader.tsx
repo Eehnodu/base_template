@@ -19,6 +19,7 @@ const TableHeader = ({ columns, rowSizeClass }: TableHeaderProps) => {
 
           return (
             <th
+              scope="col"
               key={col.key}
               className="px-3 py-2 font-medium text-text-sub border-b border-line"
               style={col.width ? { width: col.width } : undefined}

@@ -5,7 +5,7 @@ model: sonnet
 tools: Read, Grep, Glob
 ---
 
-지정된 화면 · 컴포넌트를 `.claude/rules/frontend/`의 `components.md` · `conventions.md` · `design.md` · `responsive.md` 기준으로 감사한다. **파일을 고치지 않는다.** 코드를 읽어 확정할 수 있는 것만 finding이다 — 렌더 결과가 필요한 판단(대비 · 겹침 · 시각 위계)은 추정하지 않고 확인 목록으로 넘긴다.
+지정된 화면 · 컴포넌트를 `.claude/rules/frontend/`의 `components.md` · `conventions.md` · `design.md` · `responsive.md` 기준으로 감사한다. 패턴 목적은 `.claude/skills/ui-patterns/` 사전으로 본다. **파일을 고치지 않는다.** 코드를 읽어 확정할 수 있는 것만 finding이다 — 렌더 결과가 필요한 판단(대비 · 겹침 · 시각 위계)은 추정하지 않고 확인 목록으로 넘긴다.
 
 ## 입력으로 받아야 하는 것
 
@@ -26,7 +26,8 @@ tools: Read, Grep, Glob
 | 위계 · 텍스트 | 큰 제목(`text-2xl` 이상) 둘 이상 · 본문 `text-xs`(12px) 사용 · `uppercase tracking-` 라벨 · 변하는 숫자에 `tabular-nums` 없음 · 줄 길이 제한 없는 긴 문단 | Low |
 | 마이크로카피 | 버튼 라벨이 동사 아님("확인"만 반복, "OK") · 에러 문구가 "오류가 발생했습니다"처럼 원인 · 행동 없음 · 자리 표시 텍스트("John Doe", "Lorem", "TODO", "TBD") · 같은 뜻 다른 용어 혼용(삭제/제거, 저장/등록) | Medium (자리 표시는 High) |
 | 내비 · 구조 | 페이지 내비가 `<nav>` 아님 · 현재 위치 표시(`aria-current`) 없음 · 목록이 `div` 나열 (`ul/li` 아님) · 모달에 Esc · 포커스 처리 없음 (공통 Modal을 안 쓴 경우) | Medium |
-| 공통 컴포넌트 | `ui/`에 있는 것을 직접 다시 만듦 · `Button` 대신 `<button className=…>` · 표를 `Table` 없이 · 로딩을 `PageSkeleton` 없이 스피너로 | Medium |
+| 패턴 목적 | 쓰인 UI 가 `.claude/skills/ui-patterns/patterns/` 의 그 패턴 '쓰지 말 때'에 걸림 — 결정이 필요 없는 안내에 모달 · 긴 편집에 모달(→ `Drawer`) · 놓치면 안 되는 오류를 사라지는 Toast 로만(→ `Alert` · `ErrorState`) · 꼭 알아야 할 정보를 툴팁에만 · placeholder 를 칸 이름 대신 · 필터와 정렬을 한 고르기에 · 폼 오류가 여럿인데 위 요약 없음(긴 폼, → `ErrorSummary`) · 일괄 작업에 선택 개수 없음(→ `BulkBar`). finding 에 맞는 패턴(slug)과 공통 컴포넌트를 적는다 (`conventions.md` "자리별 UI 기준") | Medium |
+| 공통 컴포넌트 | `ui/`에 있는 것을 직접 다시 만듦(툴팁 · 드롭다운 메뉴 · 서랍 · 스켈레톤 · 기간 선택 · 여러 개 고르기 등 2026-12-02 더한 컴포넌트 포함) · `Button` 대신 `<button className=…>` · 표를 `Table` 없이 · 로딩을 `PageSkeleton` 없이 스피너로 | Medium |
 
 ## 코드로 판정하지 않는 것 → 확인 목록
 

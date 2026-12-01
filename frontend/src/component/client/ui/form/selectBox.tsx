@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useId, useState, useRef, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 
 type Option = {
@@ -19,6 +19,11 @@ interface SelectBoxProps {
   position?: Position;
   disabled?: boolean;
   listMaxHeight?: string;
+  /** 보이는 이름표가 없을 때 칸 이름 */
+  "aria-label"?: string;
+  /** 이름표 요소 id */
+  "aria-labelledby"?: string;
+  id?: string;
 }
 
 const SelectBox = ({
@@ -31,9 +36,27 @@ const SelectBox = ({
   position = "bottom",
   disabled = false,
   listMaxHeight,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  id,
 }: SelectBoxProps) => {
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const listId = useId();
+
+  // 열린 동안 Esc 로 닫고 단추로 돌아온다 (감싼 모달은 닫히지 않게 defaultPrevented 를 건다)
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      e.preventDefault();
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   const sizeStyles = {
     sm: {
@@ -84,6 +107,13 @@ const SelectBox = ({
       <button
         type="button"
         onClick={() => !disabled && setOpen(!open)}
+        ref={buttonRef}
+        id={id}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         disabled={disabled}
         className={`border rounded-md bg-input-bg w-full flex items-center justify-between hover:bg-bg-hover whitespace-nowrap transition-colors
           ${sizeStyles.input}
@@ -95,6 +125,7 @@ const SelectBox = ({
         </span>
 
         <ChevronDown
+          aria-hidden
           className={`${sizeStyles.arrow} text-text-placeholder transition-transform duration-200 ${open ? "rotate-180" : "rotate-0"
             }`}
         />
@@ -102,8 +133,10 @@ const SelectBox = ({
 
       {open && (
         <div
+          id={listId}
+          role="listbox"
           className={`
-            absolute border border-line bg-bg-card shadow-lg rounded-md z-50
+            absolute border border-line bg-bg-card shadow-lg rounded-md z-60
             min-w-full overflow-y-auto scrollbar-hide
             ${sizeStyles.list}
             ${popupPosition}
@@ -115,6 +148,8 @@ const SelectBox = ({
               <button
                 key={opt.value}
                 type="button"
+                role="option"
+                aria-selected={value === opt.value}
                 onClick={() => handleSelect(opt.value)}
                 className={[
                   sizeStyles.item,

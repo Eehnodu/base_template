@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState, type HTMLAttributes, type KeyboardEvent } from "react";
 
 type Size = "sm" | "md" | "lg";
 
@@ -30,6 +30,23 @@ interface InputBoxProps {
   width?: number;
   onBlur?: () => void;
   iconWidth?: number;
+  /** 칸 id — ErrorSummary 가 이 id 로 칸에 포커스한다. 없으면 만든다 */
+  id?: string;
+  name?: string;
+  /** 알맞은 자동 완성(username · current-password · new-password · one-time-code · email · tel) */
+  autoComplete?: string;
+  /** 숫자 칸은 numeric — 휴대폰에서 숫자 키보드 */
+  inputMode?: HTMLAttributes<HTMLInputElement>["inputMode"];
+  required?: boolean;
+  /** 보이는 이름표가 없을 때 칸 이름 */
+  "aria-label"?: string;
+  /** 이름표 요소 id (보이는 이름표를 칸에 이을 때) */
+  "aria-labelledby"?: string;
+  /** 도움말 요소 id. 오류 문구는 저절로 이어진다 */
+  "aria-describedby"?: string;
+  /** onLeftIconClick · onRightIconClick 을 줄 때 아이콘 단추 이름 (예: "비밀번호 보기") */
+  leftIconLabel?: string;
+  rightIconLabel?: string;
 }
 
 const InputBox = ({
@@ -51,8 +68,38 @@ const InputBox = ({
   width,
   onBlur,
   iconWidth = 4,
+  id,
+  name,
+  autoComplete,
+  inputMode,
+  required,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
+  leftIconLabel,
+  rightIconLabel,
 }: InputBoxProps) => {
   const [focused, setFocused] = useState(false);
+  const autoId = useId();
+  const inputId = id ?? autoId;
+  const errorId = `${inputId}-error`;
+  const showError = error && !!errorMessage;
+  const describedBy = [ariaDescribedBy, showError ? errorId : undefined].filter(Boolean).join(" ") || undefined;
+
+  // 아이콘에 클릭 처리가 있으면 키보드(Tab · Enter · Space)로도 누를 수 있는 단추로 만든다
+  const iconButton = (handler?: () => void, label?: string) =>
+    handler
+      ? {
+          role: "button",
+          tabIndex: disabled ? -1 : 0,
+          "aria-label": label,
+          onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            handler();
+          },
+        }
+      : {};
 
   const sizeStyles = {
     sm: {
@@ -108,14 +155,24 @@ const InputBox = ({
           ${onLeftIconClick ? "cursor-pointer" : ""}
           `}
             onClick={onLeftIconClick}
+            {...iconButton(onLeftIconClick, leftIconLabel)}
           >
             {leftIcon}
           </div>
         )}
 
         <input
+          id={inputId}
+          name={name}
           type={type}
           value={value}
+          autoComplete={autoComplete}
+          inputMode={inputMode}
+          required={required}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+          aria-invalid={error || undefined}
+          aria-describedby={describedBy}
           onChange={(e) => onChange?.(e.target.value)}
           placeholder={placeholder}
           disabled={disabled}
@@ -139,9 +196,10 @@ const InputBox = ({
             ${onRightIconClick ? "cursor-pointer" : ""}
             `}
             onClick={onRightIconClick}
+            {...iconButton(onRightIconClick, rightIconLabel)}
           >
             {error ? (
-              <div className="flex cursor-none rounded-full bg-error w-4 h-4 items-center justify-center text-bg">
+              <div aria-hidden className="flex cursor-none rounded-full bg-error w-4 h-4 items-center justify-center text-bg">
                 <span>!</span>
               </div>
             ) : (
@@ -150,8 +208,10 @@ const InputBox = ({
           </div>
         )}
       </div>
-      {error && (
-        <span className="text-[12px] text-error">{errorMessage}</span>
+      {showError && (
+        <span id={errorId} className="text-xs text-error">
+          {errorMessage}
+        </span>
       )}
     </>
   );

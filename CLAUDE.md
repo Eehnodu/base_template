@@ -154,7 +154,7 @@ base/
 | 동작을 바꾸지 않는 구조 개선 | `/refactor` |
 | 기계 검증 / diff 리뷰 / 화면 감사 / 보안 감사 · 질문 | `/verify` / `/review` / `/audit` / `/security-audit` (모두 파일 수정 없음) |
 | 색 토큰 / 테스트 케이스 / 문서 / 커밋 · PR / 인수인계 | `/palette` / `/test` / `/docs` / `/pr` / `/handoff` |
-| 외부 레포 분석 / 설계 반론 | `/explore` / `/challenge` |
+| 외부 레포 분석 / 설계 반론 / 이 자리에 쓸 UI 고르기 | `/explore` / `/challenge` / `/ui-patterns` |
 | 홍보 영상 15~25초 / 30~60초 | `/teaser` / `/promo` (결과는 `video-output/`, 게시 · 유료 API 없음) |
 | 같은 실수가 반복될 때, 묶음 작업이 끝났을 때, `.claude`를 고칠 때 | `/retro` (근거는 세션 기록. 고친 뒤 `python .claude/scripts/check_harness.py`) |
 

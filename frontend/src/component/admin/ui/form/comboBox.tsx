@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useId, useState, useRef, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 
 interface ComboBoxProps {
@@ -7,9 +7,21 @@ interface ComboBoxProps {
   options: string[];
   placeholder?: string;
   disabled?: boolean;
+  /** 보이는 이름표가 없을 때 칸 이름 */
+  "aria-label"?: string;
+  id?: string;
 }
 
-const ComboBox = ({ value, onChange, options, placeholder = "입력하거나 선택하세요", disabled = false }: ComboBoxProps) => {
+const ComboBox = ({
+  value,
+  onChange,
+  options,
+  placeholder = "입력하거나 선택하세요",
+  disabled = false,
+  "aria-label": ariaLabel,
+  id,
+}: ComboBoxProps) => {
+  const listId = useId();
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
 
@@ -34,6 +46,18 @@ const ComboBox = ({ value, onChange, options, placeholder = "입력하거나 선
           type="text"
           value={value}
           onChange={(e) => { onChange(e.target.value); setOpen(true); }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && open) {
+              e.preventDefault();
+              setOpen(false);
+            }
+          }}
+          id={id}
+          role="combobox"
+          aria-label={ariaLabel}
+          aria-autocomplete="list"
+          aria-expanded={open && filtered.length > 0}
+          aria-controls={listId}
           onFocus={() => setOpen(true)}
           placeholder={placeholder}
           disabled={disabled}
@@ -42,21 +66,27 @@ const ComboBox = ({ value, onChange, options, placeholder = "입력하거나 선
         <button
           type="button"
           onClick={() => !disabled && setOpen((v) => !v)}
+          aria-label="목록 열기"
+          tabIndex={-1}
           disabled={disabled}
           className="shrink-0"
         >
-          <ChevronDown className={`w-4 h-4 text-text-placeholder transition-transform ${open ? "rotate-180" : ""}`} />
+          <ChevronDown aria-hidden className={`w-4 h-4 text-text-placeholder transition-transform ${open ? "rotate-180" : ""}`} />
         </button>
       </div>
 
       {open && filtered.length > 0 && (
         <div
-          className="absolute top-full mt-1 left-0 w-full bg-surface-raised text-text-main border border-line rounded-md shadow-lg z-50 py-1.5 overflow-y-auto"
+          id={listId}
+          role="listbox"
+          className="absolute top-full mt-1 left-0 w-full bg-surface-raised text-text-main border border-line rounded-md shadow-lg z-60 py-1.5 overflow-y-auto"
           style={{ maxHeight: "148px" }}
         >
           {filtered.map((opt) => (
             <button
               key={opt}
+              role="option"
+              aria-selected={value === opt}
               type="button"
               onClick={() => { onChange(opt); setOpen(false); }}
               className={`w-full text-center h-9 text-sm px-3 ${

@@ -12,6 +12,8 @@ tools: Read, Grep, Glob
 1. admin 화면인지 client 화면인지
 2. 관련 컨테이너 · 컴포넌트 파일 (`container/`, `component/`)
 3. 쓸 수 있는 공통 컴포넌트 (`component/{admin,client}/ui/`) — `.claude/rules/frontend/components.md` 목록과 대조
+   - 화면의 자리마다 맞는 패턴 후보: `.claude/skills/ui-patterns/patterns/INDEX.md` 에서 찾아 slug 와 '우리 부품'을 적는다 (고르는 것은 계획 단계)
+   - 고치는 화면이면 지금 쓰는 UI 가 그 패턴의 '쓰지 말 때'에 걸리는 곳 (예: 결정이 필요 없는 안내에 모달, 꼭 알아야 할 정보를 툴팁에) — 파일:줄
 4. 비슷한 기존 화면과 그 패턴
 5. 관련 타입 (`types/`)과 훅 (`hooks/common/`)
 6. 라우트 등록 위치 (`App.tsx`), admin이면 `container/admin/layout.tsx`의 `adminMenu`
@@ -28,6 +30,7 @@ tools: Read, Grep, Glob
 
 - 관련 파일 경로 목록 (각 파일이 하는 일 한 줄)
 - 재사용할 공통 컴포넌트와 import 경로
+- 자리별 패턴 후보(slug · 우리 부품)와 목적에 안 맞게 쓰인 기존 UI(파일:줄)
 - 따라야 할 기존 패턴 (파일:줄 번호)
 - 새로 만들 파일과 고칠 파일
 - 주의할 의존성이나 위험

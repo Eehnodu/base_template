@@ -49,7 +49,7 @@ Tailwind 기본 구간을 쓴다. 새 구간(`screens`)을 만들지 않는다.
 ## 4. 입력과 가상 키보드
 
 - 입력칸 글자는 16px(`text-base`) 이상. 작으면 iOS 가 화면을 확대한다.
-- 입력 종류를 알린다: `type="email" · "tel" · "url" · "search"`, 숫자는 `inputMode="numeric"`, 제출 키는 `enterKeyHint`, 자동 완성은 `autoComplete`.
+- 입력 종류를 알린다: `type="email" · "tel" · "url" · "search"`, 숫자는 `inputMode="numeric"`, 제출 키는 `enterKeyHint`, 자동 완성은 `autoComplete`(username · current-password · new-password · one-time-code · email · tel — `InputBox` props). 비밀번호 칸의 붙여넣기를 막지 않는다 (UI 패턴 사전 `login-form` · `password-field`).
 - 가상 키보드가 화면 아래 절반을 가린다. 화면 높이는 `h-screen` 대신 `h-dvh` · `min-h-dvh`. 아래에 고정한 버튼 · 입력줄이 키보드에 가려지지 않는지 휴대폰에서 본다. 입력칸을 누르면 그 칸이 보이게 스크롤되는지도.
 - 한글 입력(IME) 조합 중 Enter 는 바로 제출하지 않는다 (`compositionend` 뒤에 제출).
 

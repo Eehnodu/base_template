@@ -9,6 +9,11 @@ interface ToggleProps {
   size?: ToggleSize;
   disabled?: boolean;
   className?: string;
+  /** 글 없는 스위치는 이름을 꼭 준다 (aria-label 또는 이름표 id 를 aria-labelledby 로) */
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  "aria-describedby"?: string;
+  id?: string;
 }
 
 const Toggle = ({
@@ -46,9 +51,13 @@ const Toggle = ({
   return (
     <button
       type="button"
+      role="switch"
+      aria-checked={isOn}
+      disabled={disabled}
       onClick={handleClick}
       className={`
         relative flex items-center rounded-full transition-colors
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus
         ${sizes[size]}
         ${isOn ? "bg-primary" : "bg-line-strong"}
         ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}

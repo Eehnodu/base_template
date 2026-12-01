@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+
 type Size = "sm" | "md" | "lg";
 
 interface CheckboxProps {
@@ -7,6 +9,11 @@ interface CheckboxProps {
   disabled?: boolean;
   size?: Size;
   className?: string;
+  /** 일부만 골랐을 때 (표 머리 칸 '모두 선택') */
+  indeterminate?: boolean;
+  /** 보이는 label 이 없을 때 이름 (줄마다 대상을 넣는다: "공지 3 선택") */
+  "aria-label"?: string;
+  id?: string;
 }
 
 const Checkbox = ({
@@ -16,7 +23,17 @@ const Checkbox = ({
   disabled = false,
   size = "md",
   className = "",
+  indeterminate = false,
+  "aria-label": ariaLabel,
+  id,
 }: CheckboxProps) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // indeterminate 는 HTML 속성이 없어 DOM 에 직접 건다
+  useEffect(() => {
+    if (inputRef.current) inputRef.current.indeterminate = indeterminate;
+  }, [indeterminate]);
+
   const sizeStyles = {
     sm: { box: "w-3 h-3", text: "text-xs", gap: "gap-1.5" },
     md: { box: "w-4 h-4", text: "text-sm", gap: "gap-2" },
@@ -38,7 +55,10 @@ const Checkbox = ({
       `}
     >
       <input
+        ref={inputRef}
+        id={id}
         type="checkbox"
+        aria-label={ariaLabel}
         checked={checked}
         disabled={disabled}
         onChange={handleChange}

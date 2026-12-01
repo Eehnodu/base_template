@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -75,6 +75,9 @@ interface CalendarProps {
 
   /** true면 열기·날짜 변경 불가 */
   disabled?: boolean;
+
+  /** 칸 이름 — 읽기 프로그램이 "기간 2026-01-01 ~ 2026-01-31" 처럼 읽는다 (기본 "기간") */
+  "aria-label"?: string;
 }
 
 const months = [
@@ -134,8 +137,32 @@ const Calendar = ({
   size = "md",
   showIcon = true,
   disabled = false,
+  "aria-label": ariaLabel = "기간",
 }: CalendarProps) => {
   const [open, setOpen] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popupId = useId();
+
+  // 열린 동안 Esc 로 닫고 단추로 돌아오며, 바깥을 누르면 닫는다
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      e.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    };
+    const handleDown = (e: MouseEvent) => {
+      if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleDown);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (disabled) setOpen(false);
@@ -323,12 +350,17 @@ const Calendar = ({
   };
 
   return (
-    <div className={`relative inline-block ${className}`}>
+    <div ref={boxRef} className={`relative inline-block ${className}`}>
       {/* Input */}
       <button
         type="button"
         disabled={disabled}
         onClick={handleToggleOpen}
+        ref={triggerRef}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls={open ? popupId : undefined}
+        aria-label={`${ariaLabel} ${start && end ? `${format(start)} ~ ${format(end)}` : "선택 안 함"}`}
         className={`
           ${sizeStyles.input}
           border border-input-border px-3 rounded-md bg-input-bg text-text-main flex items-center gap-2
@@ -337,7 +369,7 @@ const Calendar = ({
         `}
       >
         {showIcon && (
-          <CalendarIcon className={`${sizeStyles.icon} text-text-placeholder`} />
+          <CalendarIcon aria-hidden className={`${sizeStyles.icon} text-text-placeholder`} />
         )}
         <span
           className={`flex-1 text-center whitespace-nowrap
@@ -351,8 +383,11 @@ const Calendar = ({
       {/* Calendar */}
       {open && (
         <div
+          id={popupId}
+          role="dialog"
+          aria-label={`${ariaLabel} 달력`}
           className={`
-            absolute z-10 bg-surface-raised border border-sub2 rounded-lg shadow-lg
+            absolute z-60 bg-surface-raised border border-sub2 rounded-lg shadow-lg
             ${sizeStyles.calendar}
             ${popupPositionClass}
           `}
@@ -362,18 +397,20 @@ const Calendar = ({
             <button
               type="button"
               onClick={prevMonth}
+              aria-label="이전 달"
               className="p-1 rounded hover:bg-bg-hover"
             >
               <ChevronLeft className={sizeStyles.icon} />
             </button>
 
-            <div className="font-semibold">
+            <div aria-live="polite" className="font-semibold">
               {viewYear}년 {months[viewMonth]}
             </div>
 
             <button
               type="button"
               onClick={nextMonth}
+              aria-label="다음 달"
               className="p-1 rounded hover:bg-bg-hover"
             >
               <ChevronRight className={sizeStyles.icon} />
@@ -417,6 +454,8 @@ const Calendar = ({
                   key={i}
                   type="button"
                   onClick={() => handlePick(d)}
+                  aria-label={`${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`}
+                  aria-pressed={selectedStart || selectedEnd}
                   className={classes}
                 >
                   {d.getDate()}

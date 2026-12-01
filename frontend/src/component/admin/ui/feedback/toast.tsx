@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { AlertCircle, CheckCircle, Info, TriangleAlert, X } from "lucide-react";
 
 /**
@@ -88,9 +88,16 @@ const Toast = ({
   closable = true,
   className = "",
 }: ToastProps) => {
-  // Auto close
+  // 마우스가 올라가 있거나 포커스가 안에 있는 동안은 저절로 닫히지 않는다 (읽는 중에 사라지지 않게, WCAG 2.2.1)
+  const [paused, setPaused] = useState(false);
+
+  // 닫히면 멈춤을 푼다 — 마우스를 올린 채 X 로 닫으면 mouseleave 가 오지 않는다
   useEffect(() => {
-    if (!open) return;
+    if (!open) setPaused(false);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || paused) return;
     if (!duration || duration <= 0) return;
 
     const timer = window.setTimeout(() => {
@@ -98,9 +105,7 @@ const Toast = ({
     }, duration);
 
     return () => window.clearTimeout(timer);
-  }, [open, duration, onClose]);
-
-  if (!open) return null;
+  }, [open, paused, duration, onClose]);
 
   // Soft color tones
   const colors = {
@@ -121,16 +126,26 @@ const Toast = ({
   const hasDescription = !!description;
   const alignClass = hasDescription ? "items-start" : "items-center";
 
+  // 알림 자리는 늘 그려 두고 내용만 바꾼다 — 새로 붙인 자리는 읽기 프로그램이 읽지 않는다
   return (
     <div
+      role={type === "error" ? "alert" : "status"}
       className={`
-        fixed top-12 left-1/2 -translate-x-1/2 z-50
+        pointer-events-none fixed top-12 left-1/2 -translate-x-1/2 z-70
         ${className}
       `}
     >
+      {open && (
       <div
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
+        }}
         className={`
-          min-w-[260px] max-w-sm
+          pointer-events-auto
+          min-w-[260px] max-w-[calc(100vw-32px)] sm:max-w-sm
           rounded-md shadow-md
           px-4 py-3
           flex ${alignClass} gap-3
@@ -154,6 +169,7 @@ const Toast = ({
         {closable && (
           <button
             type="button"
+            aria-label="알림 닫기"
             onClick={onClose}
             className="ml-1 p-1 rounded hover:bg-bg-hover"
           >
@@ -161,6 +177,7 @@ const Toast = ({
           </button>
         )}
       </div>
+      )}
     </div>
   );
 };
