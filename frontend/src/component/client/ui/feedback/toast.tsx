@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AlertCircle, CheckCircle, Info, TriangleAlert, X } from "lucide-react";
+import ProgressBar from "@/component/client/ui/feedback/progressBar";
 
 type ToastType = "info" | "success" | "warning" | "error";
 
@@ -12,6 +13,13 @@ interface ToastProps {
   duration?: number;
   closable?: boolean;
   className?: string;
+  /**
+   * 진행 알림 — 몇 초 넘게 걸리는 일(올리기 · 대량 발송)의 'N/M건'. 있으면 막대를 보이고, 끝날 때까지(value < max) 저절로 닫히지 않는다.
+   * 끝나면 type · title 을 결과로 바꾸고(예: success "12건 올렸습니다") progress 를 지운다
+   */
+  progress?: { value: number; max: number };
+  /** 진행 중 '취소' — progress 가 있을 때만 보인다 */
+  onCancel?: () => void;
 }
 
 const Toast = ({
@@ -23,7 +31,16 @@ const Toast = ({
   duration = 5000,
   closable = true,
   className = "",
+  progress,
+  onCancel,
 }: ToastProps) => {
+  const running = !!progress && progress.value < progress.max;
+  // 진행은 25% 마디와 끝에서만 읽힌다 — 막대 · 'N/M건' 글은 숨기고 이 글만 알림 자리에 둔다 (건마다 읽으면 다른 안내를 덮는다)
+  const progressSay = (() => {
+    if (!progress) return "";
+    const ratio = progress.max > 0 ? Math.min(1, Math.max(0, progress.value / progress.max)) : 0;
+    return ratio >= 1 ? `${title ?? "진행"} 완료` : `${title ?? "진행"} ${Math.floor(ratio * 4) * 25}%`;
+  })();
   // 마우스가 올라가 있거나 포커스가 안에 있는 동안은 저절로 닫히지 않는다 (읽는 중에 사라지지 않게, WCAG 2.2.1)
   const [paused, setPaused] = useState(false);
 
@@ -33,11 +50,11 @@ const Toast = ({
   }, [open]);
 
   useEffect(() => {
-    if (!open || paused) return;
+    if (!open || paused || running) return;
     if (!duration || duration <= 0) return;
     const timer = window.setTimeout(() => onClose(), duration);
     return () => window.clearTimeout(timer);
-  }, [open, paused, duration, onClose]);
+  }, [open, paused, running, duration, onClose]);
 
   const colors = {
     info: "bg-info-bg text-info border border-info/30",
@@ -89,6 +106,30 @@ const Toast = ({
           {description && (
             <div className="mt-0.5 text-xs opacity-90 leading-relaxed">
               {description}
+            </div>
+          )}
+          {progress && (
+            <div className="mt-2 flex items-center gap-2">
+              <span className="sr-only">{progressSay}</span>
+              <div aria-hidden className="flex min-w-0 flex-1 items-center gap-2">
+              <ProgressBar
+                className="min-w-0 flex-1"
+                label={title ?? "진행"}
+                value={progress.value}
+                max={progress.max}
+                showValue={false}
+              />
+              <span className="shrink-0 text-xs tabular-nums">{`${progress.value}/${progress.max}건`}</span>
+              </div>
+              {running && onCancel && (
+                <button
+                  type="button"
+                  onClick={onCancel}
+                  className="shrink-0 rounded px-1.5 text-xs underline underline-offset-2 hover:bg-bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus"
+                >
+                  취소
+                </button>
+              )}
             </div>
           )}
         </div>

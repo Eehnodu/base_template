@@ -7,14 +7,14 @@
 | 패턴 | 한 줄 | 우리 부품 |
 |---|---|---|
 | 흐린 이미지 로딩 (`blur-up-image`) | 흐린 미리보기에서 선명해지는 이미지 |  |
-| 지연 표시 로더 (`delayed-spinner`) | 짧은 대기에는 아예 안 뜨는 로더 |  |
-| 로딩 오버레이 (`loading-overlay`) | 영역 전체를 막는 로딩 | Loading |
+| 지연 표시 로더 (`delayed-spinner`) | 짧은 대기에는 아예 안 뜨는 로더 | useDelayedFlag |
+| 로딩 오버레이 (`loading-overlay`) | 영역 전체를 막는 로딩 | Loading · LoadingOverlay |
 | 낙관적 업데이트 (`optimistic-ui`) | 응답 전에 결과부터 보여 주기 |  |
 | 프로그레스 바 (`progress-bar`) | 완료할 양을 알 때 현재 진행률을 표시 | ProgressBar |
 | 원형 진행률 (`progress-ring`) | 공간이 좁을 때의 진행률 |  |
 | 스켈레톤 (`skeleton`) | 실제 콘텐츠 모양의 회색 자리로 보여주는 로딩 상태 | Skeleton · PageSkeleton |
-| 스피너 (`spinner`) | 완료 시점을 알 수 없는 짧은 작업의 대기 상태 |  |
-| 상단 로딩 바 (`top-loading-bar`) | 페이지를 이동할 때 화면 상단의 가는 막대로 로딩 상태 표시 |  |
+| 스피너 (`spinner`) | 완료 시점을 알 수 없는 짧은 작업의 대기 상태 | Spinner |
+| 상단 로딩 바 (`top-loading-bar`) | 페이지를 이동할 때 화면 상단의 가는 막대로 로딩 상태 표시 | TopLoadingBar |
 
 ### 흐린 이미지 로딩 · Blur-up Image  `blur-up-image`
 
@@ -45,6 +45,8 @@
 
 기다림이 일정 시간을 넘을 때만 스피너를 보여 주는 패턴입니다. 빨리 끝나는 요청에서는 스피너가 깜빡이지 않고, 한번 나타난 스피너는 최소 시간 동안 유지해 번쩍이지 않습니다.
 
+**우리 부품:** `useDelayedFlag`
+
 다른 이름: 지연 스피너, 깜빡임 없는 로더, spinner delay, deferred loading
 
 쓸 때
@@ -71,9 +73,9 @@
 
 저장하는 동안 해당 영역을 반투명하게 덮어 입력을 막는 패턴입니다. 중간에 값이 바뀌거나 버튼을 두 번 누르는 일을 막고, 무엇을 하는 중인지 함께 보여 줍니다.
 
-**우리 부품:** `Loading`
+**우리 부품:** `Loading · LoadingOverlay`
 
-**우리 규칙이 앞섬:** base 규칙: 화면 전체 오버레이(Loading)는 조작을 막아야 하는 저장 · 삭제에만. 1초 미만 작업에는 쓰지 않는다(loading.md 1절).
+**우리 규칙이 앞섬:** base 규칙: 화면 전체 오버레이(Loading)는 조작을 막아야 하는 저장 · 삭제에만, 한 영역만 막으면 LoadingOverlay. 1초 미만 작업에는 쓰지 않는다(loading.md 1절).
 
 다른 이름: 로딩 덮개, 저장 중 오버레이, busy overlay, blocking loader
 
@@ -201,6 +203,8 @@
 
 작은 영역에서 얼마나 남았는지 계산하기 어려운 작업이 진행 중임을 표시합니다. 화면을 다시 불러오는 예시에서 작업이 완료되면 결과 안내로 바뀝니다.
 
+**우리 부품:** `Spinner`
+
 **우리 규칙이 앞섬:** base 규칙: 첫 조회는 스켈레톤, 0.1 ~ 1초 작업은 버튼 비활성, 3초 이상은 진행률(loading.md 1절).
 
 다른 이름: 로딩 아이콘, Activity Indicator
@@ -221,6 +225,8 @@
 ### 상단 로딩 바 · Top Loading Bar  `top-loading-bar`
 
 페이지나 화면을 옮길 때 맨 위에 가는 막대가 차오르며 불러오는 중임을 알리는 패턴입니다. 기존 화면을 그대로 두어 깜빡임이 없고, 빠르게 끝나는 이동에서는 아예 나타나지 않습니다.
+
+**우리 부품:** `TopLoadingBar`
 
 다른 이름: 페이지 로딩 바, 진행 막대, nprogress, route progress, loading bar
 

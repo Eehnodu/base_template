@@ -19,8 +19,8 @@
 | 반응형 그리드 (`responsive-grid`) | 폭에 따라 열 수가 바뀌는 격자 |  |
 | 안전 영역 (`safe-area`) | 노치와 홈 바를 피하는 여백 |  |
 | 사이드바 레이아웃 (`sidebar-layout`) | 메뉴와 본문 두 단 | admin 레이아웃(layout/sideBar) |
-| 분할 보기 (`split-view`) | 목록과 상세를 나란히 |  |
-| 하단 고정 버튼 (`sticky-action-bar`) | 모바일에서 늘 보이는 주요 버튼 |  |
+| 분할 보기 (`split-view`) | 목록과 상세를 나란히 | SplitView |
+| 하단 고정 버튼 (`sticky-action-bar`) | 모바일에서 늘 보이는 주요 버튼 | StickyActionBar |
 | 스티키 헤더 (`sticky-header`) | 원래 자리에 있다가 상단에 닿는 순간부터 붙는 헤더 |  |
 | Z 패턴 (`z-pattern`) | 단순한 화면에서 시선이 좌우로 이어지도록 정보 배치 |  |
 
@@ -366,6 +366,8 @@
 
 넓은 화면에서는 목록과 상세를 나란히 놓고, 좁은 화면에서는 하나씩 보여 주는 패턴입니다. 창 크기가 아니라 놓인 영역의 폭(컨테이너 쿼리)에 반응합니다.
 
+**우리 부품:** `SplitView`
+
 다른 이름: 목록 상세, 마스터 디테일, master-detail, two pane
 
 쓸 때
@@ -391,6 +393,8 @@
 ### 하단 고정 버튼 · Sticky Action Bar  `sticky-action-bar`
 
 상품 설명을 읽는 동안에도 화면 아래에 가격과 구매 버튼이 남아 있는 패턴입니다. 엄지가 닿는 자리에 있어 바로 행동할 수 있습니다.
+
+**우리 부품:** `StickyActionBar`
 
 다른 이름: 하단 CTA, 구매 바, bottom bar, sticky CTA
 

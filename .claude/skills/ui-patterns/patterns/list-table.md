@@ -16,8 +16,8 @@
 | 리스트 (`list`) | 아이콘, 제목, 부가 정보가 있는 행 |  |
 | 영역 드래그 선택 (`marquee-selection`) | 빈 곳에서 사각형을 끌어 그 안의 항목을 한 번에 선택 |  |
 | 선택 테이블 (`selectable-table`) | 여러 행을 골라 한 번에 처리 | useBulkSelection · BulkBar |
-| 순서 바꾸기 목록 (`sortable-list`) | 끌어서 순서 바꾸기 |  |
-| 타임라인 (`timeline`) | 시간순 기록 |  |
+| 순서 바꾸기 목록 (`sortable-list`) | 끌어서 순서 바꾸기 | SortableList |
+| 타임라인 (`timeline`) | 시간순 기록 | Timeline |
 | 가상 스크롤 (`virtualized-list`) | 수천 개 항목을 가볍게 그리기 |  |
 | 경유지 순서 편집 (`waypoint-reorder`) | 일정 목록의 순서를 바꾸면 지도 번호·경로·소요 시간이 함께 바뀜 |  |
 
@@ -288,6 +288,8 @@ CSV·엑셀 파일을 가져올 때 파일의 열을 서비스가 쓰는 필드�
 
 손잡이를 끌어 목록의 순서를 바꾸는 패턴입니다. 키보드로는 손잡이에 포커스를 두고 위아래 화살표로 옮기며, 바뀐 위치를 알려 줍니다.
 
+**우리 부품:** `SortableList`
+
 다른 이름: 드래그 정렬, 순서 편집, reorder list, drag to reorder
 
 쓸 때
@@ -313,6 +315,8 @@ CSV·엑셀 파일을 가져올 때 파일의 열을 서비스가 쓰는 필드�
 ### 타임라인 · Timeline  `timeline`
 
 일어난 일을 시간 순서대로 세로선 위에 늘어놓는 패턴입니다. 지난 일과 지금 상태, 앞으로 남은 단계를 한 줄로 보여 줍니다.
+
+**우리 부품:** `Timeline`
 
 다른 이름: 배송 조회, 진행 기록, activity log, history
 

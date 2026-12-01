@@ -129,6 +129,37 @@ import Table from "@/component/admin/ui/table/table";
 />;
 ```
 
+## 2026-12-02 2차로 더한 것
+
+쓰는 법 · props 는 각 파일 머리 주석에 있다. 괄호는 UI 패턴 사전 slug. 모양 값(높이 · 테두리 · 포커스 링)은 `ui/styles.ts` 를 같이 쓴다.
+
+| 컴포넌트 | 파일 | 언제 쓰나 |
+| -------- | ---- | --------- |
+| `RadioGroup` | `ui/form/radioGroup.tsx` | 보기 2 ~ 5개 중 하나, 모두 보여야 고르기 쉬울 때. `variant="card"` 는 설명 붙은 큰 고르기. 낱개 `RadioButton` 대신 묶음은 이것 (`radio-group`) |
+| `NumberStepper` | `ui/form/numberStepper.tsx` | 수량처럼 작은 정수를 − · + 로. 0 을 받고 정수만, 끝값에 닿으면 이유를 칸 아래 글로 (`number-stepper`) |
+| `PasswordField` | `ui/form/passwordField.tsx` | 보기 · 숨기기 단추, 규칙 목록(충족 표시). 붙여넣기를 막지 않는다 (`password-field`) |
+| `OtpInput` | `ui/form/otpInput.tsx` | 문자 · 메일 인증번호 한 칸 한 자리. 붙여넣기 · 자동 채우기는 첫 칸부터, 한 칸을 고쳐도 다시 완료를 알린다 (`otp-input`) |
+| `MaskedInput` | `ui/form/maskedInput.tsx` | 전화 · 사업자번호 · 카드 — 보이는 글은 구분자 포함, 값은 숫자만. 헬퍼는 `utils/format/mask.ts` (`input-mask`) |
+| `TagInput` | `ui/form/tagInput.tsx` | 짧은 낱말 여러 개(태그 · 받는 사람). Enter · 쉼표로 더하기, 한글 조합 중 Enter 는 무시 (`tag-input`) |
+| `RepeatableFields` | `ui/form/repeatableFields.tsx` | 같은 칸 묶음을 여러 줄(품목 · 연락처). 더하면 새 줄 첫 칸, 지우면 이은 줄로 포커스 (`repeatable-fields`) |
+| `InlineEdit` | `ui/form/inlineEdit.tsx` | 상세 화면 값 하나를 그 자리에서 고치기. 저장이 실패하면 칸을 남기고 포커스를 칸으로 (`inline-edit`) |
+| `useMultiStepForm` | `hooks/common/useMultiStepForm.ts` | 3 ~ 5단계 양식 상태 — 단계 사이 값 유지, 단계 검사, 단계 제목 포커스. `Stepper` 와 함께 (`multi-step-form`) |
+| `Slider` · `RangeSlider` | `ui/form/slider.tsx` · `rangeSlider.tsx` | 범위 안 값 하나 / 최솟값 ~ 최댓값 (`slider` · `range-slider`) |
+| `FilterChips` | `ui/form/filterChips.tsx` | 목록 위 거르기 칩(눌림 단추), 결과 건수 읽어 주기. 보기가 8개 넘으면 `MultiSelect` (`filter-chip`) |
+| `TimePicker` · `MonthPicker` | `ui/form/timePicker.tsx` · `monthPicker.tsx` | 시 · 분 고르기(SelectBox 둘) / 달 고르기(정산 월) (`time-picker` · `month-picker`) |
+| `IconButton` · `CopyButton` · `SplitButton` · `ToggleButton` · `Toolbar` | `ui/form/` | 아이콘만 있는 단추(이름 필수 · 툴팁) / 클립보드 복사 / 주 동작 + 다른 동작 메뉴 / 눌림 상태 단추 / 단추 묶음(←→ 이동) (`icon-button` · `copy-button` · `split-button` · `toggle-button`) |
+| `ScheduleCalendar` | `ui/display/scheduleCalendar.tsx` | 월 일정 달력(날짜마다 일정). 기간 입력은 `Calendar` · `DateRangePicker` (`calendar`) |
+| `Timeline` · `SortableList` · `TreeView` · `ReadMore` | `ui/display/` | 일이 일어난 차례 / 순서 바꾸기(끌기 + 위 · 아래 단추) / 접고 펴는 나무 목록 / 긴 글 접기 (`timeline` · `sortable-list` · `tree-view` · `read-more`) |
+| `StatusDot` · `UnreadIndicator` · `Avatar` · `AvatarGroup` · `PasswordStrengthMeter` · `Highlight` | `ui/display/` | 점 + 낱말 상태 / 안 읽음 표시 / 사람 머리글 · 여럿 / 비밀번호 강도(안내용, 규칙은 서버) / 검색어 강조 (`status-dot` · `unread-indicator` · `avatar` · `password-strength-meter` · `search-term-highlight`) |
+| `Spinner` · `LoadingOverlay` · `TopLoadingBar` | `ui/feedback/` | 작은 도는 표시 — 알림 자리는 늘 있고 `show={useDelayedFlag(isLoading)}` 로 켠다 / 한 영역만 막는 가림막(끝나면 포커스를 돌려준다) / 화면 이동 진행 줄 (`spinner` · `loading-overlay` · `top-loading-bar`) |
+| `AutosaveIndicator` | `ui/feedback/autosaveIndicator.tsx` | 자동 저장 화면의 '저장 중 · 저장됨 · 저장 실패' 글 + 다시 시도 (`autosave-indicator`) |
+| `SessionTimeoutModal` | `ui/feedback/sessionTimeoutModal.tsx` | 시간 제한 로그아웃 1 ~ 2분 전 '로그인 유지'(alertdialog). 만료를 내부 상태로 붙잡고, 만료 뒤에는 갱신을 멈춘다 (`session-timeout`) |
+| `OfflineBanner` · `useOnlineStatus` | `ui/feedback/offlineBanner.tsx` · `hooks/common/useOnlineStatus.ts` | 연결이 끊긴 동안 본문 위 배너, 입력값은 그대로 (`offline-state`) |
+| `SplitView` · `StickyActionBar` · `BackToTop` · `SettingsList` | `ui/page/` | 목록 + 상세 두 칸(좁으면 한 칸씩) / 아래 고정 단추 줄 / 맨 위로(스크롤 요소를 저절로 찾는다 — 가까운 스크롤 조상 → admin 본문 `[data-scroll-root]` → 창, 아래 고정 줄을 비켜 선다) / 설정 목록(켜고 끄기 · 이동) (`split-view` · `sticky-action-bar` · `back-to-top` · `settings-list`) |
+| `Tabs` · `TabPanel` | `ui/navigation/tabs.tsx` · `tabPanel.tsx` | 같은 화면 안 내용 묶음 바꾸기. `overflow="menu"` 면 넘치는 탭을 '더 보기' 목록으로 (`tabs` · `overflow-tabs`) |
+
+기존 컴포넌트에 더한 것: `Button` 의 `loading`(폭 그대로 · 가운데 스피너 · 접근 이름 유지) · `ref`, `Tooltip` 의 `describe` · `disabled`, `Modal` 의 `alert`(role=alertdialog) · `primaryLoading`(두 단추 · 오버레이 · Esc 모두 막힘) · `primaryRef`, `Toast` 의 `progress` · `onCancel`(진행 알림 — 끝날 때까지 안 닫힘, 25% 마디와 끝에서만 읽힘), `DropdownMenu` 항목 `current`(aria-current + 체크). 헬퍼: `utils/format/` 의 `mask.ts` · `password.ts` · `text.ts`(escapeRegExp · initials) · `ymd.ts`(pad2 · toYmd · fromYmd · thisMonth) · `josa.ts`(josa · pickJosa).
+
 ## 로딩 상태
 
 언제 무엇을 쓸지(대기 시간별 기준 · 깜빡임 · 타임아웃)는 `loading.md`. 여기는 컴포넌트 위치만 적는다.

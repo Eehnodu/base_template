@@ -12,7 +12,7 @@
 | 검색 범위 탭 (`search-scope-tabs`) | 전체·상품·브랜드로 검색 범위 전환 |  |
 | 검색 결과 정렬 (`search-sort`) | 추천순·가격순으로 결과 순서 바꾸기 |  |
 | 검색어 추천 (`search-suggestions`) | 입력 중인 검색어를 완성해 제안 |  |
-| 검색어 강조 (`search-term-highlight`) | 결과 문구에서 검색어와 맞는 부분 표시 |  |
+| 검색어 강조 (`search-term-highlight`) | 결과 문구에서 검색어와 맞는 부분 표시 | Highlight |
 | 이 지역 다시 검색 (`search-this-area`) | 지도를 옮겨도 결과는 유지하고 버튼을 눌러 새 영역으로 교체 |  |
 | 인기 검색어 (`trending-searches`) | 집계 기간과 함께 많이 찾는 검색어 |  |
 
@@ -173,6 +173,8 @@
 ### 검색어 강조 · Search Term Highlight  `search-term-highlight`
 
 검색 결과의 문구 안에서 검색어와 일치하는 부분을 표시합니다. 띄어 쓴 단어마다 따로 찾고 대소문자는 가리지 않으며, 글자 자체는 바꾸지 않아 읽는 내용이 그대로입니다.
+
+**우리 부품:** `Highlight`
 
 다른 이름: 검색어 하이라이트, 일치 부분 표시, mark, highlight matches, keyword highlight
 

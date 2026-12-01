@@ -105,7 +105,7 @@ const AdminLayout = () => {
       <main className="flex h-screen flex-1 flex-col min-w-0">
         <AdminHeader getHeaderInfoByPath={getHeaderInfoByPath} />
         <section className="relative flex-1 p-4 py-6 min-h-0">
-          <div className="w-full h-full min-h-0 overflow-y-auto scrollbar-hide">
+          <div data-scroll-root className="w-full h-full min-h-0 overflow-y-auto scrollbar-hide">
             <Outlet />
           </div>
         </section>

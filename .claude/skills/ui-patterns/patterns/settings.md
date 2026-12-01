@@ -11,7 +11,7 @@
 | 언어 선택 (`language-picker`) | 각 언어를 그 언어로 적고 어느 말로도 찾게 하는 목록 |  |
 | 알림 설정 (`notification-settings`) | 받을 알림을 주제와 채널별로 고르는 표 |  |
 | 공개 범위 설정 (`privacy-settings`) | 공개 범위마다 누가 보는지 적고 내 데이터를 받게 하는 설정 |  |
-| 설정 목록 (`settings-list`) | 바로 바뀌는 스위치와 다음 화면으로 가는 줄을 묶은 설정 |  |
+| 설정 목록 (`settings-list`) | 바로 바뀌는 스위치와 다음 화면으로 가는 줄을 묶은 설정 | SettingsList |
 | 화면 모드 선택 (`theme-switcher`) | 시스템 설정이 지금 무엇인지 알려 주는 세 가지 선택 | useTheme |
 
 ### 연결된 계정 · Connected Accounts  `connected-accounts`
@@ -141,6 +141,8 @@
 ### 설정 목록 · Settings List  `settings-list`
 
 알림, 화면, 계정처럼 주제별로 묶은 설정 목록입니다. 스위치는 누르는 즉시 적용되고, 값이 있는 줄은 지금 값을 보여 준 채 고르는 화면으로 이어지며, 회원 탈퇴 같은 위험한 줄은 맨 아래에 다른 색으로 둡니다.
+
+**우리 부품:** `SettingsList`
 
 다른 이름: 설정 화면, 환경설정, preferences, settings page, grouped list
 

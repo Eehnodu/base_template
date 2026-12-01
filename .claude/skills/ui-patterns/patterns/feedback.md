@@ -12,7 +12,7 @@
 | 오류 요약 (`error-summary`) | 폼 위에 모은 오류 목록과 바로가기 | ErrorSummary |
 | 인라인 오류 (`inline-validation`) | 입력 필드 바로 아래에서 무엇이 잘못됐는지 알려주는 메시지 | InputBox(error · errorMessage) |
 | 알림 센터 (`notification-center`) | 쌓인 알림을 모아 보는 패널 |  |
-| 진행 알림 (`progress-toast`) | 오래 걸리는 작업의 진행 알림 |  |
+| 진행 알림 (`progress-toast`) | 오래 걸리는 작업의 진행 알림 | Toast(progress) |
 | 푸시 알림 (`push-notification`) | 앱 밖에서도 소식을 전하는 시스템 알림 |  |
 | 토스트 (`toast`) | 잠깐 나타났다 사라지는 처리 결과 메시지 | Toast |
 | 되돌리기 (`undo`) | 삭제 등 작업을 되돌리는 스낵바 |  |
@@ -185,6 +185,8 @@
 ### 진행 알림 · Progress Toast  `progress-toast`
 
 업로드나 내보내기처럼 오래 걸리는 작업을 화면 구석의 토스트로 보여 주는 패턴입니다. 진행률을 확인하면서 다른 일을 계속할 수 있고, 필요하면 취소할 수 있습니다.
+
+**우리 부품:** `Toast(progress)`
 
 다른 이름: 업로드 진행, 진행률 토스트, 다운로드 알림, upload toast, progress notification
 

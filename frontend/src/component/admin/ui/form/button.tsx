@@ -2,6 +2,7 @@ import {
   ButtonHTMLAttributes,
   ReactNode,
   ReactElement,
+  Ref,
   cloneElement,
   isValidElement,
 } from "react";
@@ -14,6 +15,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   rightIcon?: ReactNode;
   full?: boolean;
   className?: string;
+  /** 처리 중 — 누를 수 없고(aria-busy) 왼쪽 아이콘 자리에 도는 표시. 단추 폭은 그대로 */
+  loading?: boolean;
+  ref?: Ref<HTMLButtonElement>;
 }
 
 const Button = ({
@@ -24,11 +28,15 @@ const Button = ({
   rightIcon = null,
   full = false,
   className = "",
-  disabled,
+  disabled: disabledProp,
+  loading = false,
+  ref,
   ...props
 }: ButtonProps) => {
+  // 모양(흐림)은 disabled 일 때만 — 처리 중(loading)은 색을 그대로 두고 누르기만 막는다
+  const disabled = disabledProp;
   const base =
-    "inline-flex shrink-0 items-center justify-center rounded-lg transition-colors";
+    "relative inline-flex shrink-0 items-center justify-center rounded-lg transition-colors";
 
   const width = full ? "w-full" : "w-max min-w-fit";
 
@@ -81,23 +89,32 @@ const Button = ({
 
   return (
     <button
-      disabled={disabled}
+      ref={ref}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       className={`
         ${base}
         ${width}
         ${variants[variant]}
         ${sizes[size]}
         ${disabled ? "opacity-60 pointer-events-none" : ""}
+        ${loading ? "pointer-events-none" : ""}
         ${className}
       `}
       {...props}
     >
-      {leftIcon && (
-        <span className="flex items-center">{renderIcon(leftIcon)}</span>
-      )}
-      {children}
-      {rightIcon && (
-        <span className="flex items-center">{renderIcon(rightIcon)}</span>
+      {/* 처리 중에는 내용을 투명하게(opacity-0 — 접근 이름은 남는다) 두어 폭을 그대로 잡고, 가운데에 스피너를 겹쳐 그린다 */}
+      <span className={`inline-flex items-center gap-[inherit] ${loading ? "opacity-0" : ""}`}>
+        {leftIcon && <span className="flex items-center">{renderIcon(leftIcon)}</span>}
+        {children}
+        {rightIcon && <span className="flex items-center">{renderIcon(rightIcon)}</span>}
+      </span>
+      {loading && (
+        <span aria-hidden className="absolute inset-0 flex items-center justify-center">
+          <span
+            className={`${iconSizeClass} animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none`}
+          />
+        </span>
       )}
     </button>
   );

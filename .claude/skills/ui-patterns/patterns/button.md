@@ -7,14 +7,14 @@
 | 패턴 | 한 줄 | 우리 부품 |
 |---|---|---|
 | 버튼 (`button`) | 주요, 보조, 텍스트 버튼의 위계와 상태 | Button |
-| 복사 버튼 (`copy-button`) | 눌러서 복사하고 결과 표시 |  |
+| 복사 버튼 (`copy-button`) | 눌러서 복사하고 결과 표시 | CopyButton |
 | 비활성 버튼 (`disabled-button`) | 못 누르는 이유를 알려 주는 버튼 | Button(disabled) |
 | 플로팅 액션 버튼 (`fab`) | 화면 위에 떠 있는 주요 동작 |  |
 | 길게 눌러 확인 (`hold-to-confirm`) | 실수 방지를 위해 꾹 누르기 |  |
-| 아이콘 버튼 (`icon-button`) | 글자 없이 아이콘만 있는 버튼 |  |
+| 아이콘 버튼 (`icon-button`) | 글자 없이 아이콘만 있는 버튼 | IconButton |
 | 로딩 버튼 (`loading-button`) | 누른 뒤 처리 중을 알리고 결과에 따라 성공, 실패로 전환 | Button(disabled={isPending}) |
-| 분할 버튼 (`split-button`) | 기본 동작과 다른 선택지를 함께 |  |
-| 토글 버튼 (`toggle-button`) | 선택 여부를 누른 뒤에도 유지 |  |
+| 분할 버튼 (`split-button`) | 기본 동작과 다른 선택지를 함께 | SplitButton |
+| 토글 버튼 (`toggle-button`) | 선택 여부를 누른 뒤에도 유지 | ToggleButton |
 
 ### 버튼 · Button  `button`
 
@@ -47,6 +47,8 @@
 ### 복사 버튼 · Copy Button  `copy-button`
 
 누르면 링크나 코드를 클립보드에 복사하고, 버튼 자리에서 잠깐 "복사됨"으로 바뀌어 결과를 알려 주는 패턴입니다. 복사가 막히면 그 사실도 알려 줍니다.
+
+**우리 부품:** `CopyButton`
 
 다른 이름: 클립보드 복사, 링크 복사, copy to clipboard, clipboard, 누르면 클립보드에 복사, 버튼으로 텍스트 복사하기
 
@@ -154,6 +156,8 @@
 
 글자 대신 아이콘만으로 행동을 나타내는 작은 버튼입니다. 이름을 보조 기술에 알리고, 마우스를 올리거나 키보드로 오면 같은 이름을 툴팁으로 보여 줍니다.
 
+**우리 부품:** `IconButton`
+
 다른 이름: 아이콘만 있는 버튼, 툴바 버튼, icon-only button, ghost button
 
 쓸 때
@@ -208,6 +212,8 @@
 
 자주 쓰는 행동은 바로 누르고, 옆의 화살표로 비슷한 다른 행동을 고르는 패턴입니다. 저장과 다른 이름으로 저장처럼 한 묶음의 행동에 씁니다.
 
+**우리 부품:** `SplitButton`
+
 다른 이름: 드롭다운 버튼, 옵션 버튼, split button, button with menu
 
 쓸 때
@@ -233,6 +239,8 @@
 ### 토글 버튼 · Toggle Button  `toggle-button`
 
 누르면 켜지고 다시 누르면 꺼지는 버튼입니다. 굵게, 기울임처럼 여러 개를 함께 켤 수 있는 서식 도구에서 쓰며, 켜진 상태가 계속 보입니다.
+
+**우리 부품:** `ToggleButton`
 
 다른 이름: 눌림 버튼, 서식 버튼, pressed button, aria-pressed
 

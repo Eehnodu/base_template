@@ -10,12 +10,20 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { Ellipsis } from "lucide-react";
+import { Check, Ellipsis } from "lucide-react";
 import { mergeRefs, refOf, useFloating } from "@/hooks/common/useFloating";
 
 /** 메뉴 한 줄. "divider" 는 나눔 줄 */
 export type MenuItem =
-  | { label: string; onSelect: () => void; icon?: ReactNode; danger?: boolean; disabled?: boolean }
+  | {
+      label: string;
+      onSelect: () => void;
+      icon?: ReactNode;
+      danger?: boolean;
+      disabled?: boolean;
+      /** 지금 고른 것(넘치는 탭의 '더 보기' 목록 등) — aria-current 와 체크 표시. 메뉴 안에서 값을 하나 고르는 라디오형 메뉴가 필요하면 role=menuitemradio + aria-checked 로 따로 만든다 */
+      current?: boolean;
+    }
   | "divider";
 
 /**
@@ -174,6 +182,7 @@ const DropdownMenu = ({ items, label = "더 보기", trigger, align = "end" }: D
                     role="menuitem"
                     tabIndex={-1}
                     aria-disabled={item.disabled || undefined}
+                    aria-current={item.current || undefined}
                     onClick={() => pick(item)}
                     onMouseEnter={(e) => {
                       if (!item.disabled) e.currentTarget.focus();
@@ -186,9 +195,9 @@ const DropdownMenu = ({ items, label = "더 보기", trigger, align = "end" }: D
                           : "text-text-main"
                     }`}
                   >
-                    {item.icon && (
+                    {(item.icon || item.current) && (
                       <span aria-hidden className="flex h-4 w-4 shrink-0 items-center justify-center">
-                        {item.icon}
+                        {item.current ? <Check className="h-3.5 w-3.5" /> : item.icon}
                       </span>
                     )}
                     {item.label}

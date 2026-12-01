@@ -6,7 +6,7 @@
 
 | 패턴 | 한 줄 | 우리 부품 |
 |---|---|---|
-| 자동 저장 표시 (`autosave-indicator`) | 저장 버튼 대신 저장 상태를 한 줄로 알려 주기 |  |
+| 자동 저장 표시 (`autosave-indicator`) | 저장 버튼 대신 저장 상태를 한 줄로 알려 주기 | AutosaveIndicator |
 | 일괄 작업 (`bulk-actions`) | 고른 개수를 보여 주며 여러 항목을 한 번에 처리 | useBulkSelection · BulkBar |
 | 동시 편집 충돌 해결 (`edit-conflict`) | 다른 사람이 먼저 저장했을 때 겹친 칸만 골라 합치기 |  |
 | 휴지통 (`trash`) | 지운 항목을 정해진 기간 동안 되살릴 수 있는 곳 |  |
@@ -17,6 +17,8 @@
 ### 자동 저장 표시 · Autosave Indicator  `autosave-indicator`
 
 편집기 옆에 지금 내용이 저장됐는지 한 줄로 보여 주는 표시입니다. 입력하면 저장 중, 끝나면 방금 저장됨으로 바뀌고, 연결이 끊기면 이 기기에만 저장했다고 알려 나가도 되는지 고민하지 않게 합니다.
+
+**우리 부품:** `AutosaveIndicator`
 
 다른 이름: 저장 상태 표시, 저장됨 표시, autosave status, saving indicator
 

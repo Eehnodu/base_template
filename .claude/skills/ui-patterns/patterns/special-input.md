@@ -6,7 +6,7 @@
 
 | 패턴 | 한 줄 | 우리 부품 |
 |---|---|---|
-| 캘린더 (`calendar`) | 월 단위 일정 보기 |  |
+| 캘린더 (`calendar`) | 월 단위 일정 보기 | ScheduleCalendar |
 | 색상 선택 (`color-picker`) | 팔레트나 스펙트럼에서 색 고르기 |  |
 | 날짜 직접 입력 (`date-input`) | 정해진 형식으로 날짜를 입력하고 확인 |  |
 | 날짜 선택 (`date-picker`) | 달력에서 하루 고르기 | Calendar |
@@ -14,13 +14,13 @@
 | 항공권 가격 달력 (`fare-calendar`) | 날짜마다 최저가를 보여 주어 고르기 전에 비교 |  |
 | 파일 업로드 (`file-upload`) | 끌어다 놓는 업로드 영역 | FileUpload |
 | 이미지 자르기 (`image-cropper`) | 프로필 사진 영역 맞추기 |  |
-| 월 선택 (`month-picker`) | 일자 없이 연도와 월만 선택 |  |
-| 빠른 날짜 선택 칩 (`quick-date-chips`) | 오늘, 내일, 이번 주말처럼 자주 쓰는 날짜를 바로 선택 |  |
+| 월 선택 (`month-picker`) | 일자 없이 연도와 월만 선택 | MonthPicker |
+| 빠른 날짜 선택 칩 (`quick-date-chips`) | 오늘, 내일, 이번 주말처럼 자주 쓰는 날짜를 바로 선택 | DateRangePicker |
 | 반복 설정 (`recurrence-picker`) | 반복 주기와 요일, 종료 조건을 설정 |  |
 | 좌석 선택기 (`seat-map`) | 배치도에서 빈 좌석을 골라 예매 내역에 바로 반영 |  |
 | 서명 패드 (`signature-pad`) | 손으로 그리는 서명 |  |
 | 연속 숙박 가능일 선택 (`stay-availability`) | 체크인 뒤에는 매진된 밤을 건너지 않는 체크아웃만 남기기 |  |
-| 시간 선택 (`time-picker`) | 시와 분 고르기 |  |
+| 시간 선택 (`time-picker`) | 시와 분 고르기 | TimePicker |
 | 시간 슬롯 (`time-slots`) | 예약 가능한 시간대 중 하나를 선택 |  |
 | 시간대 변환 시간 선택 (`time-zone-converter`) | 한 도시의 시간을 고르면 다른 도시의 날짜·시간을 함께 보여 주기 |  |
 | 파일 업로드 대기열 (`upload-queue`) | 여러 파일의 업로드 진행을 줄마다 보여 주고 실패한 것만 다시 시도 | useUploadQueue · UploadQueue |
@@ -29,6 +29,8 @@
 ### 캘린더 · Calendar  `calendar`
 
 한 달을 달력으로 보여 주고 일정이 있는 날에 점을 찍어, 날짜를 누르면 그날 일정을 보여 주는 패턴입니다. 한 달의 흐름과 하루의 세부를 함께 봅니다.
+
+**우리 부품:** `ScheduleCalendar`
 
 다른 이름: 월간 달력, 일정 달력, month view, schedule calendar
 
@@ -242,6 +244,8 @@ YYYY.MM.DD 형식으로 숫자만 입력하면 점을 넣어 주고, 다 입력�
 
 연도를 넘기고 열두 달 중 하나를 눌러 연도와 월만 고르는 패턴입니다. 정산, 명세서, 월간 보고서처럼 날짜가 필요 없는 곳에 씁니다.
 
+**우리 부품:** `MonthPicker`
+
 다른 이름: 연월 선택, 월별 선택, month select, year month
 
 쓸 때
@@ -267,6 +271,8 @@ YYYY.MM.DD 형식으로 숫자만 입력하면 점을 넣어 주고, 다 입력�
 ### 빠른 날짜 선택 칩 · Quick Date Chips  `quick-date-chips`
 
 자주 고르는 날짜를 오늘, 내일, 이번 주말 같은 칩으로 보여 줘 한 번에 고르게 하는 패턴입니다. 다른 날짜가 필요하면 바로 아래에서 직접 고릅니다.
+
+**우리 부품:** `DateRangePicker`
 
 다른 이름: 오늘 내일 칩, 날짜 바로가기, date shortcuts, relative dates
 
@@ -395,6 +401,8 @@ YYYY.MM.DD 형식으로 숫자만 입력하면 점을 넣어 주고, 다 입력�
 ### 시간 선택 · Time Picker  `time-picker`
 
 시와 분을 각각 골라 시간을 정하는 패턴입니다. 영업시간처럼 가능한 범위와 10분 단위처럼 정해진 간격만 보여 줘 잘못된 시간을 입력할 일을 줄입니다.
+
+**우리 부품:** `TimePicker`
 
 다른 이름: 시각 선택, 시 분 선택, time input, time select
 

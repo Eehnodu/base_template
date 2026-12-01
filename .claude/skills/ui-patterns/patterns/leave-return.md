@@ -8,7 +8,7 @@
 |---|---|---|
 | 휴면 계정 안내 (`dormant-account`) | 어느 계정이 언제 휴면됐고 무엇이 남았는지 알리는 안내 |  |
 | 이어서 하기 안내 (`resume-prompt`) | 멈춘 곳과 진행률을 보여 주고 바로 이어 가게 하기 |  |
-| 자동 로그아웃 안내 (`session-timeout`) | 남은 시간을 알리고 한 번에 연장하게 하는 경고 |  |
+| 자동 로그아웃 안내 (`session-timeout`) | 남은 시간을 알리고 한 번에 연장하게 하는 경고 | SessionTimeoutModal |
 | 구독 해지 (`subscription-cancellation`) | 끝나는 날짜를 먼저 알리고 한 화면에서 끝내는 해지 |  |
 | 업데이트 안내 (`update-prompt`) | 미룰 수 있는 업데이트와 꼭 해야 하는 업데이트를 나눠 알리기 |  |
 
@@ -65,6 +65,8 @@
 ### 자동 로그아웃 안내 · Session Timeout Warning  `session-timeout`
 
 한동안 쓰지 않아 로그인이 끝나기 전에 남은 시간과 연장 버튼을 보여 주는 창입니다. 시간이 지나 로그아웃된 뒤에도 쓰던 내용을 저장해 두었는지 알리고, 다시 로그인하면 이어서 쓸 수 있게 합니다.
+
+**우리 부품:** `SessionTimeoutModal`
 
 다른 이름: 세션 만료, 로그인 연장, session expiry, idle timeout, keep me signed in
 

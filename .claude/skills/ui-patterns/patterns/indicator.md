@@ -6,21 +6,23 @@
 
 | 패턴 | 한 줄 | 우리 부품 |
 |---|---|---|
-| 아바타 (`avatar`) | 사람을 나타내는 사진이나 이니셜 |  |
-| 아바타 그룹 (`avatar-group`) | 겹쳐 보이는 여러 사람 |  |
+| 아바타 (`avatar`) | 사람을 나타내는 사진이나 이니셜 | Avatar |
+| 아바타 그룹 (`avatar-group`) | 겹쳐 보이는 여러 사람 | AvatarGroup |
 | 배지 (`badge`) | 새 알림 개수 |  |
 | 새 기능 점 (`feature-dot`) | 새로 생긴 메뉴에 붙는 점 |  |
 | 페이지 점 (`page-indicator`) | 캐러셀의 현재 위치 점 |  |
-| 비밀번호 강도 표시 (`password-strength-meter`) | 입력한 비밀번호의 강도를 단계와 문구로 안내 |  |
+| 비밀번호 강도 표시 (`password-strength-meter`) | 입력한 비밀번호의 강도를 단계와 문구로 안내 | PasswordStrengthMeter |
 | 접속 상태 (`presence`) | 온라인, 자리 비움 표시 |  |
 | 스크롤 진행 바 (`scroll-progress`) | 문서에서 읽은 위치를 위쪽 막대로 표시 |  |
-| 상태 점 (`status-dot`) | 성공, 경고, 오류를 색 점으로 |  |
+| 상태 점 (`status-dot`) | 성공, 경고, 오류를 색 점으로 | StatusDot |
 | 태그 (`tag`) | 분류를 나타내는 작은 라벨 |  |
-| 안 읽음 표시 (`unread-indicator`) | 새로 온 항목 표시 |  |
+| 안 읽음 표시 (`unread-indicator`) | 새로 온 항목 표시 | UnreadIndicator |
 
 ### 아바타 · Avatar  `avatar`
 
 사람을 작은 원 안의 사진으로 나타내고, 사진이 없거나 불러오지 못하면 이름의 첫 글자로 대신하는 패턴입니다. 같은 사람은 늘 같은 색으로 보입니다.
+
+**우리 부품:** `Avatar`
 
 다른 이름: 프로필 사진, 사용자 이미지, profile picture, initials
 
@@ -47,6 +49,8 @@
 ### 아바타 그룹 · Avatar Group  `avatar-group`
 
 여러 사람의 아바타를 겹쳐 놓고, 나머지는 "+3"처럼 숫자로 줄이는 패턴입니다. 좁은 자리에서도 누가 참여하는지 보여 줍니다.
+
+**우리 부품:** `AvatarGroup`
 
 다른 이름: 참여자, 겹친 아바타, avatar stack, facepile
 
@@ -152,6 +156,8 @@
 
 비밀번호를 입력하는 동안 네 칸 막대와 "약함, 보통, 강함" 같은 낱말로 강도를 보여 주고, 더 강하게 만드는 방법을 한 줄로 알려 주는 패턴입니다.
 
+**우리 부품:** `PasswordStrengthMeter`
+
 다른 이름: 비밀번호 강도, 강도 막대, password meter, strength indicator, 내 비밀번호가 안전한지 표시, 비번 강도를 막대로 보여주기
 
 쓸 때
@@ -229,6 +235,8 @@
 
 초록, 노랑, 빨강 점과 짧은 낱말로 서비스나 작업의 상태를 보여 주는 패턴입니다. 색만으로 알리지 않고 낱말을 늘 함께 씁니다.
 
+**우리 부품:** `StatusDot`
+
 다른 이름: 상태 표시, 신호등 점, status indicator, health dot
 
 쓸 때
@@ -280,6 +288,8 @@
 ### 안 읽음 표시 · Unread Indicator  `unread-indicator`
 
 목록에서 아직 열어 보지 않은 항목 앞에 파란 점을 붙이고 제목을 굵게 하는 패턴입니다. 열면 점과 굵기가 사라집니다.
+
+**우리 부품:** `UnreadIndicator`
 
 다른 이름: 새 글 표시, 읽지 않음 점, unread dot, new item marker
 

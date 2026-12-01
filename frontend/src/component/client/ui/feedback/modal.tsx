@@ -1,4 +1,4 @@
-import { useId, useRef, type MouseEvent } from "react";
+import { useId, useRef, type MouseEvent, type Ref } from "react";
 import { createPortal } from "react-dom";
 import { useOverlay } from "@/hooks/common/useOverlay";
 import Button from "@/component/client/ui/form/button";
@@ -30,6 +30,12 @@ interface ModalProps {
   primaryFull?: boolean;
   primaryDisabled?: boolean;
   primaryVariant?: "main" | "sub1" | "sub2" | "danger";
+  /** 처리 중 — 기본 버튼이 돌고 눌리지 않는다. 오버레이 · Esc 로도 닫히지 않는다 */
+  primaryLoading?: boolean;
+  /** 기본 버튼 ref — 창이 열린 뒤 그 버튼으로 포커스를 옮길 때 */
+  primaryRef?: Ref<HTMLButtonElement>;
+  /** 바로 답해야 하는 알림 창(세션 만료 · 되돌릴 수 없는 삭제 확인) — role=alertdialog */
+  alert?: boolean;
 }
 
 const Modal = ({
@@ -50,6 +56,9 @@ const Modal = ({
   primaryFull = false,
   primaryDisabled = false,
   primaryVariant = "main",
+  primaryLoading = false,
+  primaryRef,
+  alert = false,
 }: ModalProps) => {
   const sizeClass =
     size === "sm"
@@ -61,7 +70,7 @@ const Modal = ({
   const mouseDownOnOverlay = useRef(false);
 
   // 포커스를 창 안에 가두고 Esc 로 닫으며, 닫히면 연 자리로 포커스를 돌려준다
-  const boxRef = useOverlay<HTMLDivElement>(open, onClose);
+  const boxRef = useOverlay<HTMLDivElement>(open, primaryLoading ? undefined : onClose);
   const titleId = useId();
   const descId = useId();
 
@@ -72,7 +81,7 @@ const Modal = ({
   };
 
   const handleOverlayClick = (e: MouseEvent<HTMLDivElement>) => {
-    if (!closeOnOverlay) return;
+    if (!closeOnOverlay || primaryLoading) return;
     if (mouseDownOnOverlay.current && e.target === e.currentTarget) onClose();
   };
 
@@ -106,7 +115,7 @@ const Modal = ({
         `}
         ref={boxRef}
         tabIndex={-1}
-        role="dialog"
+        role={alert ? "alertdialog" : "dialog"}
         aria-modal
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
@@ -140,6 +149,8 @@ const Modal = ({
                   className="text-sm"
                   onClick={handlePrimary}
                   disabled={primaryDisabled}
+                  loading={primaryLoading}
+                  ref={primaryRef}
                 >
                   {primaryText}
                 </Button>
@@ -151,6 +162,7 @@ const Modal = ({
                     variant="sub1"
                     className="text-sm"
                     onClick={handleSecondary}
+                    disabled={primaryLoading}
                   >
                     {secondaryText}
                   </Button>
