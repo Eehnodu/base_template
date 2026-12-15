@@ -2,7 +2,8 @@
 // 모든 함수는 프레임 번호(또는 장면 안 프레임 t)만의 순수 함수다. 값(색 · 위치 · 글자 · 시각)은 전부 인자로 받는다.
 // 부품 목록과 쓰는 법은 PARTS.md
 (function (root) {
-  const W = 1920, H = 1080;
+  // 화면 크기는 timeline.js 의 SIZE (없으면 가로). engine.js 가 먼저 불리므로 쓸 때 읽는다
+  const size = () => root.TL?.SIZE ?? [1920, 1080];
 
   // ── 수학 · 이징 ──
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -57,6 +58,7 @@
   // ── 전환 ── SHOTS = { id: {start, len} }, ENTER = { id: {type, len, color} } (그 장면이 들어올 때)
   // type: cut · flash(앞뒤 len) · push(가로) · pushY(아래에서) · whip(휩팬) · hidden(전경 판, 시작 앞뒤 len/2)
   const placeScenes = (f, SHOTS, ENTER = {}) => {
+    const [W, H] = size();
     const ids = Object.keys(SHOTS).sort((a, b) => SHOTS[a].start - SHOTS[b].start);
     ids.forEach((id) => { const el = byId(id); el.style.transform = "none"; el.style.filter = "none"; el.style.boxShadow = "none"; show(el, false); });
     const on = (id, tf = "none", filter = "none") => { const el = byId(id); show(el, true); el.style.transform = tf; el.style.filter = filter; };
@@ -95,6 +97,48 @@
     ids.forEach((id) => { const e = ENTER[id]; if (e?.type === "flash") { const d = f - SHOTS[id].start; if (Math.abs(d) <= e.len) flash = Math.max(flash, 1 - Math.abs(d) / (e.len + 1)); } });
     const fl = byId("flash"); if (fl) fl.style.opacity = flash.toFixed(3);
   };
+
+  // ── 등장 · 퇴장 ── 무엇을 고를지는 references/direction.md 2~5절
+  // type: none · fade · blur(제자리에서 흐림만) · rise(아래에서 짧게) · slide(from 쪽에서) · pop(origin 에서 커짐) · reveal(from 쪽부터 열림)
+  // 값을 안 주면 길이 · 거리는 움직임 토큰과 종류에서 정한다. 퇴장은 out: { at, type, to, dur } (기본 fade, 등장의 0.6배, 점점 빠르게)
+  const ARRIVE = bezier(0.16, 1, 0.3, 1);
+  const KIND = { none: 0, fade: 0.7, blur: 0.7, rise: 1, slide: 1, pop: 1, reveal: 1.2 };
+  const VEC = { left: [-1, 0], right: [1, 0], top: [0, -1], bottom: [0, 1] };
+  const used = new Map();   // 장면 id -> 쓴 등장 종류 (audit 가 '모두 같은 등장'을 본다)
+  const enter = (els, t, { type = "rise", from, start = 0, gap = 3, dur, dist, origin = "50% 50%", out } = {}) => {
+    if (!(type in KIND)) throw new Error(`V.enter: 없는 type "${type}"`);
+    const side = from ?? (type === "slide" ? "right" : type === "reveal" ? "left" : "bottom");
+    if (!VEC[side]) throw new Error(`V.enter: 없는 from "${side}"`);
+    const list = els instanceof Element ? [els] : [...els], d = dur ?? Math.round(TOKEN.dur * KIND[type]);
+    list.forEach((el, i) => {
+      const s = start + gap * i, raw = type === "none" ? 1 : clamp((t - s) / Math.max(1, d)), p = ARRIVE(raw);
+      const sc = el.closest(".scene")?.id; if (sc && type !== "none") used.set(sc, (used.get(sc) ?? new Set()).add(type));
+      let op = type === "none" ? 1 : type === "reveal" ? (raw > 0 ? 1 : 0) : clamp(p * 1.4), x = 0, y = 0, k = 1, blur = 0, clip = "none";
+      if (type === "blur") blur = (1 - p) * 10;
+      if (type === "rise" || type === "slide") { const go = (1 - p) * (dist ?? (type === "rise" ? 40 : 120)); x = VEC[side][0] * go; y = VEC[side][1] * go; }
+      if (type === "pop") k = lerp(0.86, 1, TOKEN.land(raw));
+      if (type === "reveal" && raw < 1) {   // from 쪽 모서리부터 열린다. 나머지 세 변은 그림자가 잘리지 않게 밖으로
+        const hide = `calc(${((1 - p) * 100).toFixed(2)}% - ${(p * 120).toFixed(1)}px)`, o = "-120px";
+        clip = `inset(${side === "bottom" ? hide : o} ${side === "left" ? hide : o} ${side === "top" ? hide : o} ${side === "right" ? hide : o})`;
+      }
+      if (out && t >= out.at) {
+        const q = E.cubicIn(ramp(t, out.at, out.dur ?? Math.max(4, Math.round((d || TOKEN.dur) * 0.6)))), v = VEC[out.to ?? "left"];
+        op *= 1 - q;
+        if (out.type === "slide") { x += v[0] * q * 120; y += v[1] * q * 120; }
+        if (out.type === "blur") blur += q * 10;
+      }
+      el.style.transformOrigin = origin; el.style.clipPath = clip;
+      set(el, x || y || k !== 1 ? `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${k.toFixed(4)})` : "none", op, blur);
+    });
+  };
+  // 사진을 천천히 확대(zoom 1 -> 1.12) · 축소(1.12 -> 1). 장면 내내 같은 속도. img 는 overflow:hidden 칸(.l-visual) 안에
+  const photo = (img, t, { len, from = 1, to = 1.12, origin = "50% 50%" }) => { img.style.transformOrigin = origin; img.style.transform = `scale(${lerp(from, to, clamp(t / len)).toFixed(5)})`; };
+  // 숫자 세기. 끝 값은 정확히 to. fmt 로 단위 · 쉼표
+  const count = (el, t, { to, from = 0, start = 0, dur = 30, digits = 0, fmt = (n) => n.toLocaleString("ko-KR", { minimumFractionDigits: digits, maximumFractionDigits: digits }) }) => {
+    const p = ramp(t, start, dur, E.cubicOut); el.textContent = fmt(p >= 1 ? to : Number(lerp(from, to, p).toFixed(digits)));
+  };
+  // 읽는 시간(프레임): 0.5초 + 어절당 0.3초, 최소 1초. 마지막 문장이면 최소 2초
+  const hold = (text, { last = false } = {}) => Math.max(last ? 60 : 30, 15 + 9 * text.trim().split(/\s+/).length);
 
   // ── 부품 ──
   // 확대 말풍선: 실제로 친 글자를 키 시각대로 한 자씩, enter 뒤 강조색, tagAt 부터 .tag 표시
@@ -210,6 +254,17 @@
       const px = parseFloat(getComputedStyle(el).fontSize) * scaleOf(el);
       if (px < min - 0.5) out.push(`text: ${name} "${el.textContent.trim().slice(0, 16)}" ${px.toFixed(0)}px (하한 ${min}px, 렌더 높이 56 · 32px 에 해당)`);
     }));
+    // safe: 자리 잡은 글이 안전 영역(가로 · 정사각형 5%, 세로는 앱 단추 자리) 밖. 일부러 넘기는 글은 class="free"
+    const [W, H] = size(), tall = H / W > 1.5;
+    const still = (el) => { for (let n = el; n && n !== document.body; n = n.parentElement) { const m = getComputedStyle(n).transform; if (m !== "none" && !new DOMMatrix(m).isIdentity) return false; } return $$(".w", el).every((w) => { const m = getComputedStyle(w).transform; return m === "none" || new DOMMatrix(m).isIdentity; }); };
+    $$(".read, .read-sub, .title, .l-text, .l-cap > *").forEach((el) => {
+      if (el.closest(".free, .card, .frame") || !visible(el) || !el.textContent.trim() || !still(el)) return;
+      const rg = document.createRange(); rg.selectNodeContents(el); const r = rg.getBoundingClientRect();
+      const kx = W / 1080, ky = H / 1920, [l, tp, rt, b] = tall ? [120 * kx, 288 * ky, (r.bottom > 840 * ky ? 780 : 888) * kx, 1248 * ky] : [W * 0.05, H * 0.05, W * 0.95, H * 0.95];
+      if (r.left < l - 2 || r.top < tp - 2 || r.right > rt + 2 || r.bottom > b + 2) out.push(`safe: ${el.closest(".scene")?.id} 의 "${el.textContent.trim().slice(0, 16)}" 가 글 안전 영역 밖`);
+    });
+    const kinds = new Set([...used.values()].flatMap((s) => [...s]));
+    if (used.size >= 4 && kinds.size === 1) out.push(`enter: 장면마다 등장이 모두 "${[...kinds][0]}" — 요소에 맞게 다시 고른다 (direction.md 2절)`);
     $$(".zoom").forEach((el) => { if (!visible(el)) return; const m = new DOMMatrix(getComputedStyle(el).transform); if (m.a < 0.999) out.push(`zoom: ${el.closest(".scene")?.id} 의 .zoom 이 ${m.a.toFixed(3)}배 — 1배 아래면 가장자리에 틈`); });
     // style: 디자인 프리셋(style.js 의 window.STYLE)을 쓰면, 화면 글자 · 면의 색과 글꼴이 프리셋 안에 있는지. 캡처 · 부품(.card .frame .loupe .callout svg img .free) 안은 보지 않는다
     if (root.STYLE?.palette) {
@@ -233,6 +288,6 @@
     return out;
   };
 
-  root.V = { W, H, clamp, lerp, bezier, E, ramp, setToken, get TOKEN() { return TOKEN; }, $, $$, byId, set, show, showIn, blurSlide,
+  root.V = { get W() { return size()[0]; }, get H() { return size()[1]; }, enter, photo, count, hold, clamp, lerp, bezier, E, ramp, setToken, get TOKEN() { return TOKEN; }, $, $$, byId, set, show, showIn, blurSlide,
     setSrc, flush, seq, pad, placeScenes, callout, lockOn, corners, freezeMark, loupe, trace, titleCard, cursorClick, crashZoom, flyIn, audit };
 })(window);

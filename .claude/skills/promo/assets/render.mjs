@@ -1,9 +1,9 @@
 // composition.html 을 프레임마다 찍는다 (작업 폴더에서 실행).
 //   node render.mjs                     전체 → frames/00000.jpg ... (브라우저 4개 병렬)
-//   node render.mjs --preview           전체를 960x540 으로 → frames-preview/ (흐름 확인용. 파일이 작고, 속도는 거의 같음)
+//   node render.mjs --preview           전체를 960x540 으로 → frames-preview/ (절반 크기, 흐름 확인용. 파일이 작고, 속도는 거의 같음)
 //   node render.mjs v2 60 120 300       확인 프레임 → qa/v2/f00060.jpg ...
 //   --workers N (기본 4) · --strict (자동 검사 경고가 있으면 렌더하지 않음) · --no-audit
-// 렌더 전에 V.audit() 를 30프레임마다 돌려 경고를 보여 준다 (장면 밖으로 새는 요소 · 글자 크기 하한 · 1배 아래 확대)
+// 렌더 전에 V.audit() 를 30프레임마다 돌려 경고를 보여 준다 (장면 밖으로 새는 요소 · 글자 크기 하한 · 글 안전 영역 · 모두 같은 등장 · 1배 아래 확대)
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
@@ -12,7 +12,7 @@ import { loadChromium, launch } from "./pw.mjs";
 
 const here = process.cwd();
 const require = createRequire(path.join(here, "x.js"));
-const { TOTAL } = require(path.join(here, "timeline.js"));
+const { TOTAL, SIZE = [1920, 1080] } = require(path.join(here, "timeline.js"));
 const argv = process.argv.slice(2);
 const flag = (n) => { const i = argv.indexOf(n); if (i < 0) return false; argv.splice(i, 1); return true; };
 const opt = (n, d) => { const i = argv.indexOf(n); if (i < 0) return d; const v = argv[i + 1]; argv.splice(i, 2); return v; };
@@ -27,7 +27,7 @@ const chromium = loadChromium();
 const url = pathToFileURL(path.join(here, "composition.html")).href;
 const open = async () => {
   const browser = await launch(chromium, ["--allow-file-access-from-files"]);
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: preview ? 0.5 : 1 });
+  const page = await browser.newPage({ viewport: { width: SIZE[0], height: SIZE[1] }, deviceScaleFactor: preview ? 0.5 : 1 });
   page.on("pageerror", (e) => console.log("pageerror", e.message));
   await page.goto(url);
   const info = await page.evaluate(() => window.ready());

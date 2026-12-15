@@ -8,7 +8,7 @@
 
 ```bash
 SK=<스킬 폴더>/promo/assets
-mkdir -p work && cp $SK/*.mjs $SK/engine.js $SK/parts.css work/
+mkdir -p work && cp $SK/*.mjs $SK/engine.js $SK/parts.css $SK/layouts.css work/
 cp $SK/template/* work/            # composition.html · timeline.js · sfx.js · capture.mjs 틀
 cp -r $SK/styles work/             # 디자인 스타일 프리셋을 쓸 때
 export PW_FROM=<프로젝트에서 @playwright/test 가 깔린 폴더>   # 예: <repo>/frontend. 없으면 설치하지 말고 사용자에게 묻는다
@@ -20,6 +20,9 @@ export PW_FROM=<프로젝트에서 @playwright/test 가 깔린 폴더>   # 예: 
 | ---- | ------- | ----------------------- |
 | `ramp(f, s, d, ease)` · `E.*` · `bezier` · `lerp` · `clamp` | 시간 → 진행값 | |
 | `setToken({ dur, land: [x1,y1,x2,y2] })` | 움직임 성격(craft.md 표) 한 벌 | 등장 · 착지가 다른 토큰을 섞지 않는다 |
+| `enter(els, t, {type, from, start, gap, dur, dist, origin, out})` | 등장 · 퇴장 하나로. type: `none` `fade` `blur` `rise` `slide` `pop` `reveal`, `out: {at, type, to, dur}` | 무엇을 쓸지는 `direction.md` 2절. 요소의 transform · opacity · filter · clip-path 를 매 프레임 덮으니 같은 요소에 다른 부품이나 CSS transform 을 같이 쓰지 않는다 (겉 · 안 요소로 나눔) |
+| `photo(img, t, {len, from, to, origin})` · `count(el, t, {to, start, dur, digits, fmt})` | 사진 천천히 확대 · 숫자 세기 | 사진은 `overflow:hidden` 칸 안에. 제품 화면 · 글에는 쓰지 않는다 |
+| `hold("문장", {last})` | 읽는 시간(프레임) | 다 나타난 뒤부터 센다 |
 | `blurSlide(els, t, start, gap, dur, dy, blur)` | 어절마다 흐림 벗으며 등장 | 세 속성을 진행값 하나로 |
 | `show` / `showIn` | 장면 / 장면 안 요소 표시 | 장면 안 요소에 `visible` 을 직접 주면 장면이 숨어도 남아 다른 전환 때 비친다 |
 | `setSrc(img, src)` · `seq(name, n)` · `await flush()` | 녹화 프레임 바꾸기 · 디코드 대기 | `renderAt` 끝에서 꼭 `await V.flush()` |
@@ -35,7 +38,7 @@ export PW_FROM=<프로젝트에서 @playwright/test 가 깔린 폴더>   # 예: 
 | `flyIn(el, u, {x,y,r,fx,fy,start,dur})` | 날아와 앉기 (단체 사진) | |
 | `audit()` | 자동 검사 (아래) | |
 
-CSS `parts.css`: `.scene` `.card` `.frame` `.callout` `.loupe` `.paper` `.pill-cap` `.cursor` `.ripple`, 글자 크기 클래스 `.read`(66px) · `.read-sub`(44px) · `.title`. 색은 `:root` 의 `--brand` `--ink` `--paper` `--font`.
+CSS `parts.css`: `.scene` `.card` `.frame` `.callout` `.loupe` `.paper` `.pill-cap` `.cursor` `.ripple`, 글자 크기 클래스 `.read`(66px) · `.read-sub`(44px) · `.title`. 배치 `layouts.css`: `.lay` + `.l-line` `.l-split` `.l-full` `.l-focus` `.l-stat` `.l-compare` `.l-steps` `.l-photo` `.l-end`, 칸은 `.l-text` `.l-visual` `.l-cap` `.l-item`. 사진의 중요한 곳은 `--focus: 70% 40%`, 글 자리는 `data-side="right"`. `timeline.js`의 `SIZE`가 세로 · 정사각형이면 배치가 따라 바뀐다. 색은 `:root` 의 `--brand` `--ink` `--paper` `--font`.
 
 ## Node 스크립트
 

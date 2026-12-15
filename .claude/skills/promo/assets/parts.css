@@ -6,14 +6,14 @@
   --font: "SUIT", "Malgun Gothic", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--brand); }
+html, body { width: var(--W, 1920px); height: var(--H, 1080px); overflow: hidden; background: var(--brand); }
 body { font-family: var(--font); -webkit-font-smoothing: antialiased; word-break: keep-all; }
 
 /* 장면: placeScenes 가 visibility · transform 을 정한다 */
 .scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
 .w { display: inline-block; }
 #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-#plate { position: absolute; top: 0; height: 1080px; width: 3280px; pointer-events: none; visibility: hidden; }
+#plate { position: absolute; top: 0; height: 100%; width: 3280px; pointer-events: none; visibility: hidden; }
 
 /* 글자 크기 하한 (craft.md Q11): .read 64px 이상, .read-sub 37px 이상. render.mjs 검사가 이 클래스를 본다 */
 .read { font-size: 66px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
@@ -55,7 +55,7 @@ body { font-family: var(--font); -webkit-font-smoothing: antialiased; word-break
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.30); visibility: hidden; }
 .loupe img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; }
 .loupe-tag { position: absolute; color: #fff; font-weight: 800; padding: 10px 26px; border-radius: 999px; white-space: nowrap; visibility: hidden; }
-.loupe-line { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.loupe-line { position: absolute; left: 0; top: 0; width: var(--W, 1920px); height: var(--H, 1080px); overflow: visible; pointer-events: none; }
 
 /* 커서 · 물결 */
 .cursor { position: absolute; left: 0; top: 0; width: 64px; height: 64px; transform-origin: 6px 4px; opacity: 0; }
